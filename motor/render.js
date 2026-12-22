@@ -11,6 +11,7 @@ async function pagina() {
   const css = [400, 500, 700, 800, 900].map(w => `@font-face{font-family:Figtree;font-weight:${w};src:url(data:font/woff2;base64,${fs.readFileSync(`${M}/fuentes/figtree-latin-${w}-normal.woff2`, 'base64')})}`).join('');
   await p.setContent(`<style>${css}body{margin:0}</style><canvas id=c width=1080 height=1920></canvas>`); await p.evaluate(() => Promise.all([400, 500, 700, 800, 900].map(w => document.fonts.load(w + ' 20px Figtree'))));
   for (const f of ['personajes', 'fondos', 'escenas']) await p.addScriptTag({ path: `${M}/${f}.js` });
+  const logo = path.join(M, '../marca/logo.png'); if (fs.existsSync(logo)) await p.evaluate(async u => { const i = new Image(); i.src = u; await i.decode(); window.MARCA = i; }, 'data:image/png;base64,' + fs.readFileSync(logo, 'base64'));
   const total = await p.evaluate(([e, t, v]) => { window.g = document.getElementById('c').getContext('2d', { willReadFrequently: true }); return Motor.cargar(e, t, v); }, [ep, ti, ve]);
   const foto = t => p.evaluate(t => { Motor.cuadro(g, t); return document.getElementById('c').toDataURL('image/jpeg', .95).slice(23); }, t).then(s => Buffer.from(s, 'base64')); return { b, p, total, foto };
 }

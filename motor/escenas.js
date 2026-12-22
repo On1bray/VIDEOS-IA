@@ -114,6 +114,7 @@ function cuadro(g, t) {
   const d = t - s.a; if (i && s.corte !== 'seco' && d < .3) { const u = d / .3, c = ['#e0a21b', '#0f8f8b', '#d1263a'][i % 3]; g.fillStyle = c; g.beginPath(); const x = -300 + u * 1700; g.moveTo(x, 0); g.lineTo(x + 420 * (1 - u) + 60, 0); g.lineTo(x + 420 * (1 - u) - 140, 1920); g.lineTo(x - 200, 1920); g.fill(); }
   if (s.flash !== undefined) { const f = t - s.hora(s.flash); if (f >= 0 && f < .3) { g.fillStyle = `rgba(255,255,255,${1 - f / .3})`; g.fillRect(0, 0, 1080, 1920); } }
   subtitulo(g, t);
+  if (window.MARCA) { const w = 200, h = w * MARCA.height / MARCA.width; g.save(); g.globalAlpha = .8; g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 6; g.drawImage(MARCA, 1080 - w - 40, 56, w, h); g.restore(); } // marca de agua: esquina superior derecha
 }
 // lista de sonidos: [segundo, tipo]
 function sonidos() { const L = []; for (const s of ESC) { if (s.i && s.corte !== 'seco') L.push([s.a, 'barrido']); (s.sfx || []).forEach(x => L.push([s.hora(x.en), x.t])); for (const z of [s, ...(s.lados || [])]) { (z.pers || []).forEach(p => p._c.forEach(c => { if (c.extras || c.traje || c.sostiene) L.push([c._t, 'brillo']); if (c.quita) L.push([c._t, 'desinfla']); })); (z.objs || []).forEach(o => { const m = { etiqueta: 'sello', calendario: 'pop', reloj: 'pop', tarjeta: 'pop', bola: 'golpe', yipeta: 'motor', avion: 'avion', contrato: 'papel', confeti: 'fiesta', marquesina: 'pop', libro: 'papel', billetes: 'billetes', torre: 'platos' }[o.t]; if (m) L.push([o._t, m]); }); } } return L.sort((a, b) => a[0] - b[0]); }

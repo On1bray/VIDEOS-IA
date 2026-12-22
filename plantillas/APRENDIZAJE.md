@@ -5,3 +5,4 @@
 
 ## Correcciones del usuario
 - 2026-12-22: protagonista joven y dominicano siempre, acorde al tema. Ropa, flow y uniforme según lo que se mencione. Voz sin gastar créditos.
+- 2026-12-22: marca de agua ClipMaster IA (`marca/logo.png`) muy pequeña arriba a la derecha en todos los videos.
