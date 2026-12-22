@@ -52,6 +52,8 @@ for j,f in enumerate(F):
     for op,i1,i2,j1,j2 in difflib.SequenceMatcher(None,A,B,autojunk=False).get_opcodes():
         if op=='equal' or (op=='replace' and i2-i1==j2-j1):
             for q in range(i2-i1): ts[i1+q]=[H[j1+q].start,H[j1+q].end]
+    if ts[-1] and ts[-1][1]+.35<d:                            # colas o ruidos inventados después de la última palabra
+        d=ts[-1][1]+.14; x=x[:int(d*sr)].copy(); m=int(.05*sr); x[-m:]*=np.linspace(1,0,m)
     r=difflib.SequenceMatcher(None,''.join(A),''.join(B)).ratio()
     if r<.88: malas.append((j,round(r,2),' '.join(tx),'=>',''.join(w.word for w in H)))
     i=0                                                       # huecos: reparte según letras
