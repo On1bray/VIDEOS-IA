@@ -1,0 +1,7 @@
+# Cuaderno de aprendizaje
+| Fecha | Referencia | Plantilla | Qué se aprendió |
+|---|---|---|---|
+| 2026-12-22 | TikTok: sátira del que ahorra 11 meses para presumir en diciembre (2:49) | sticker-dominicano (nueva) | Arco de 12 golpes, un plano cada 3–4 s, subtítulo palabra a palabra, etiquetas sincronizadas, pantalla partida allá/aquí, freno en gris |
+
+## Correcciones del usuario
+- 2026-12-22: protagonista joven y dominicano siempre, acorde al tema. Ropa, flow y uniforme según lo que se mencione. Voz sin gastar créditos.

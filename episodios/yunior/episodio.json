@@ -1,0 +1,1959 @@
+{
+ "titulo": "Yunior, el inversionista",
+ "protagonista": "yunior",
+ "plantilla": "sticker-dominicano",
+ "escenas": [
+  {
+   "texto": "Yunior pasa *once* *meses* lavando platos en Boston,",
+   "fondo": "cocina",
+   "camara": [
+    1.0,
+    1.1,
+    540,
+    900
+   ],
+   "pers": [
+    {
+     "quien": "yunior",
+     "traje": "cocina",
+     "extras": [
+      "redecilla",
+      "delantal",
+      "guantes"
+     ],
+     "pose": "friega",
+     "cara": "cansado",
+     "sostiene": "plato_sucio",
+     "x": 470,
+     "y": 1790,
+     "e": 1.3
+    }
+   ],
+   "objs": [
+    {
+     "t": "etiqueta",
+     "txt": "11 MESES",
+     "x": 330,
+     "y": 1580,
+     "color": "azul",
+     "en": "meses",
+     "tam": 84
+    },
+    {
+     "t": "torre",
+     "x": 900,
+     "y": 1300,
+     "n": 12,
+     "e": 0.95
+    }
+   ]
+  },
+  {
+   "texto": "repartiendo comida en bicicleta bajo la *nieve,*",
+   "fondo": "nieve_ciudad",
+   "pers": [
+    {
+     "quien": "yunior",
+     "traje": "delivery",
+     "extras": [
+      "casco",
+      "bufanda",
+      "mochila"
+     ],
+     "x": 600,
+     "y": 1700,
+     "e": 1.15,
+     "cara": "triste",
+     "pose": "frio",
+     "entra": "izq"
+    }
+   ],
+   "objs": [
+    {
+     "t": "bici",
+     "x": 420,
+     "y": 1810,
+     "e": 1.15,
+     "entra": "izq",
+     "z": 40
+    },
+    {
+     "t": "etiqueta",
+     "txt": "-12 °C",
+     "x": 240,
+     "y": 820,
+     "color": "azul",
+     "en": "nieve"
+    }
+   ]
+  },
+  {
+   "texto": "y trapeando oficinas de madrugada...",
+   "fondo": "oficina",
+   "pers": [
+    {
+     "quien": "yunior",
+     "traje": "limpieza",
+     "extras": [
+      "guantes"
+     ],
+     "x": 500,
+     "y": 1790,
+     "e": 1.25,
+     "cara": "cansado",
+     "pose": "trapea",
+     "sostiene": "mopa"
+    }
+   ],
+   "objs": [
+    {
+     "t": "reloj",
+     "x": 210,
+     "y": 640,
+     "hora": 3,
+     "e": 0.8
+    }
+   ]
+  },
+  {
+   "texto": "para ser *millonario* dos semanas en Santiago.",
+   "fondo": "calle",
+   "flash": 0,
+   "camara": [
+    1.0,
+    1.08,
+    540,
+    1200
+   ],
+   "pers": [
+    {
+     "quien": "yunior",
+     "traje": "flow",
+     "extras": [
+      "cadena",
+      "reloj",
+      "lentes",
+      "tenis",
+      "arete"
+     ],
+     "cara": "feliz",
+     "pose": "arriba",
+     "x": 540,
+     "y": 1800,
+     "e": 1.32
+    },
+    {
+     "quien": "kenia",
+     "x": 170,
+     "y": 1840,
+     "e": 1.02,
+     "cara": "feliz",
+     "pose": "arriba",
+     "en": "dos",
+     "z": 10
+    },
+    {
+     "quien": "mili",
+     "x": 915,
+     "y": 1840,
+     "e": 1.02,
+     "cara": "feliz",
+     "pose": "arriba",
+     "en": "dos",
+     "z": 10,
+     "entra": "der"
+    }
+   ],
+   "objs": [
+    {
+     "t": "etiqueta",
+     "txt": "2 SEMANAS",
+     "x": 540,
+     "y": 1600,
+     "color": "rojo",
+     "en": "dos",
+     "tam": 88
+    },
+    {
+     "t": "billetes",
+     "en": "millonario",
+     "n": 70,
+     "z": 15
+    }
+   ]
+  },
+  {
+   "texto": "En octubre empieza la *transformación.*",
+   "fondo": "cuarto",
+   "pers": [
+    {
+     "quien": "yunior",
+     "traje": "casual",
+     "x": 700,
+     "y": 1800,
+     "e": 1.25,
+     "cara": "picaro",
+     "pose": "cadera"
+    }
+   ],
+   "objs": [
+    {
+     "t": "calendario",
+     "mes": "OCTUBRE",
+     "dia": 1,
+     "sub": "JUEVES",
+     "x": 290,
+     "y": 740,
+     "e": 0.85,
+     "en": "octubre"
+    }
+   ]
+  },
+  {
+   "texto": "Doble turno, cero salidas,",
+   "fondo": "cocina",
+   "pers": [
+    {
+     "quien": "yunior",
+     "traje": "cocina",
+     "extras": [
+      "redecilla",
+      "delantal",
+      "guantes"
+     ],
+     "pose": "friega",
+     "cara": "cansado",
+     "sostiene": "plato_sucio",
+     "x": 480,
+     "y": 1790,
+     "e": 1.25
+    }
+   ],
+   "objs": [
+    {
+     "t": "reloj",
+     "x": 830,
+     "y": 650,
+     "hora": 5,
+     "corre": 5,
+     "e": 1
+    },
+    {
+     "t": "etiqueta",
+     "txt": "DOBLE TURNO",
+     "x": 540,
+     "y": 1500,
+     "color": "rojo",
+     "en": "turno"
+    }
+   ]
+  },
+  {
+   "texto": "y arroz con *huevo* los siete días.",
+   "fondo": "cuarto",
+   "camara": [
+    1.05,
+    1.22,
+    560,
+    1000
+   ],
+   "pers": [
+    {
+     "quien": "yunior",
+     "traje": "casual",
+     "x": 470,
+     "y": 1840,
+     "e": 1.4,
+     "cara": "triste",
+     "pose": "sostiene",
+     "sostiene": "huevo"
+    }
+   ],
+   "objs": [
+    {
+     "t": "etiqueta",
+     "txt": "LUNES A DOMINGO",
+     "x": 540,
+     "y": 1640,
+     "color": "azul",
+     "en": "siete",
+     "tam": 56
+    }
+   ]
+  },
+  {
+   "texto": "Pide un *préstamo,*",
+   "fondo": "banco",
+   "pers": [
+    {
+     "quien": "banquera",
+     "x": 720,
+     "y": 1560,
+     "e": 1.08,
+     "cara": "picaro",
+     "pose": "cadera",
+     "entra": "nada"
+    },
+    {
+     "quien": "yunior",
+     "traje": "casual",
+     "x": 300,
+     "y": 1860,
+     "e": 1.2,
+     "cara": "feliz",
+     "pose": "senala"
+    }
+   ],
+   "objs": [
+    {
+     "t": "etiqueta",
+     "txt": "APROBADO",
+     "x": 700,
+     "y": 1420,
+     "color": "verde",
+     "en": "préstamo"
+    }
+   ]
+  },
+  {
+   "texto": "abre una *tarjeta* nueva,",
+   "fondo": "azul",
+   "objs": [
+    {
+     "t": "tarjeta",
+     "nivel": "ORO",
+     "x": 480,
+     "y": 860,
+     "entra": "izq"
+    },
+    {
+     "t": "tarjeta",
+     "nivel": "NEGRA",
+     "x": 620,
+     "y": 1180,
+     "giro": 7,
+     "entra": "der",
+     "en": "tarjeta"
+    },
+    {
+     "t": "etiqueta",
+     "txt": "SALDO: $0",
+     "x": 400,
+     "y": 1470,
+     "color": "verde",
+     "en": "nueva",
+     "tam": 76
+    }
+   ]
+  },
+  {
+   "texto": "y dice que eso es una *inversión.*",
+   "fondo": "azul",
+   "corte": "seco",
+   "pers": [
+    {
+     "quien": "yunior",
+     "traje": "casual",
+     "x": 440,
+     "y": 1880,
+     "e": 1.5,
+     "cara": "picaro",
+     "pose": "saludo",
+     "habla": "eso"
+    }
+   ]
+  },
+  {
+   "texto": "¿Inversión en qué? ¡En *bulto,* mi hermano!",
+   "fondo": "vino",
+   "flash": "bulto",
+   "camara": [
+    1,
+    1.08,
+    540,
+    1000
+   ],
+   "objs": [
+    {
+     "t": "texto",
+     "txt": "¿?",
+     "x": 540,
+     "y": 1060,
+     "tam": 420,
+     "hasta": "bulto"
+    },
+    {
+     "t": "texto",
+     "txt": "BULTO",
+     "x": 540,
+     "y": 1080,
+     "tam": 300,
+     "en": "bulto"
+    },
+    {
+     "t": "confeti",
+     "en": "bulto"
+    }
+   ],
+   "sfx": [
+    {
+     "en": "bulto",
+     "t": "golpe"
+    }
+   ]
+  },
+  {
+   "texto": "Llega el día del viaje.",
+   "fondo": "mar",
+   "camara": [
+    1,
+    1.04
+   ],
+   "objs": [
+    {
+     "t": "avion",
+     "x": 560,
+     "y": 760,
+     "e": 1.05
+    }
+   ]
+  },
+  {
+   "texto": "Se pone la camisa de *seda,* la *cadena,* el *reloj,* los *lentes...*",
+   "fondo": "suite",
+   "camara": [
+    1.02,
+    1.16,
+    540,
+    1000
+   ],
+   "pers": [
+    {
+     "quien": "yunior",
+     "traje": "flow_base",
+     "x": 540,
+     "y": 1840,
+     "e": 1.42,
+     "cara": "picaro",
+     "cambios": [
+      {
+       "en": "seda",
+       "pose": "presume",
+       "cara": "feliz"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "texto": "y unos *tenis* blancos que nadie puede *pisar.*",
+   "fondo": "suite",
+   "corte": "seco",
+   "camara": [
+    1.6,
+    1.85,
+    540,
+    1720
+   ],
+   "pers": [
+    {
+     "quien": "yunior",
+     "traje": "flow",
+     "extras": [
+      "cadena",
+      "reloj",
+      "lentes"
+     ],
+     "x": 540,
+     "y": 1700,
+     "e": 1.42,
+     "cara": "feliz",
+     "entra": "nada",
+     "pose": "cadera"
+    }
+   ],
+   "objs": [
+    {
+     "t": "etiqueta",
+     "txt": "NO PISAR",
+     "x": 540,
+     "y": 1440,
+     "color": "rojo",
+     "en": "nadie",
+     "tam": 62
+    }
+   ]
+  },
+  {
+   "texto": "Sale del aeropuerto en una *yipeta* que es *suya...*",
+   "fondo": "calle",
+   "pers": [
+    {
+     "quien": "yunior",
+     "traje": "flow",
+     "extras": [
+      "cadena",
+      "reloj",
+      "lentes",
+      "tenis",
+      "arete"
+     ],
+     "cara": "feliz",
+     "pose": "saludo",
+     "x": 860,
+     "y": 1800,
+     "e": 1.05
+    }
+   ],
+   "objs": [
+    {
+     "t": "yipeta",
+     "x": 440,
+     "y": 1700,
+     "e": 0.92,
+     "entra": "izq",
+     "en": "yipeta",
+     "z": 10
+    }
+   ]
+  },
+  {
+   "texto": "hasta el día quince.",
+   "fondo": "calle",
+   "corte": "seco",
+   "pers": [
+    {
+     "quien": "yunior",
+     "traje": "flow",
+     "extras": [
+      "cadena",
+      "reloj",
+      "lentes",
+      "tenis",
+      "arete"
+     ],
+     "cara": "feliz",
+     "pose": "saludo",
+     "x": 860,
+     "y": 1800,
+     "e": 1.05,
+     "entra": "nada"
+    }
+   ],
+   "objs": [
+    {
+     "t": "yipeta",
+     "x": 440,
+     "y": 1700,
+     "e": 0.92,
+     "z": 10,
+     "quieta": 1,
+     "entra": "nada"
+    },
+    {
+     "t": "etiqueta",
+     "txt": "RENTADA",
+     "x": 400,
+     "y": 1490,
+     "color": "rojo",
+     "en": null,
+     "tam": 92
+    }
+   ]
+  },
+  {
+   "texto": "Entra al colmado y grita: \"¡Una ronda para *todo* el *mundo,* que eso lo paga Boston!\"",
+   "fondo": "colmado",
+   "camara": [
+    1,
+    1.1,
+    540,
+    1200
+   ],
+   "pers": [
+    {
+     "quien": "primo",
+     "x": 110,
+     "y": 1780,
+     "e": 0.98,
+     "cara": "feliz",
+     "pose": "arriba",
+     "z": 5
+    },
+    {
+     "quien": "tato",
+     "x": 970,
+     "y": 1780,
+     "e": 0.98,
+     "cara": "feliz",
+     "pose": "arriba",
+     "z": 5,
+     "entra": "der"
+    },
+    {
+     "quien": "rosa",
+     "x": 250,
+     "y": 1850,
+     "e": 1.0,
+     "cara": "feliz",
+     "pose": "arriba",
+     "en": "una",
+     "z": 12
+    },
+    {
+     "quien": "kenia",
+     "x": 850,
+     "y": 1850,
+     "e": 1.0,
+     "cara": "feliz",
+     "pose": "arriba",
+     "en": "una",
+     "z": 12,
+     "entra": "der"
+    },
+    {
+     "quien": "yunior",
+     "traje": "flow",
+     "extras": [
+      "cadena",
+      "reloj",
+      "lentes",
+      "tenis",
+      "arete"
+     ],
+     "cara": "feliz",
+     "pose": "brindis",
+     "x": 550,
+     "y": 1870,
+     "e": 1.28,
+     "sostiene": "botella",
+     "habla": "una"
+    }
+   ],
+   "objs": [
+    {
+     "t": "billetes",
+     "en": "todo",
+     "n": 60,
+     "modo": "tira",
+     "ox": 550,
+     "oy": 1050,
+     "dur": 1.4
+    }
+   ]
+  },
+  {
+   "texto": "Espérate, *espérate...*",
+   "fondo": "colmado",
+   "corte": "seco",
+   "grisEn": 0,
+   "congela": 0.05,
+   "camara": [
+    1.1,
+    1.1,
+    540,
+    1200
+   ],
+   "pers": [
+    {
+     "quien": "primo",
+     "x": 110,
+     "y": 1780,
+     "e": 0.98,
+     "cara": "feliz",
+     "pose": "arriba",
+     "entra": "nada",
+     "z": 5
+    },
+    {
+     "quien": "tato",
+     "x": 970,
+     "y": 1780,
+     "e": 0.98,
+     "cara": "feliz",
+     "pose": "arriba",
+     "entra": "nada",
+     "z": 5
+    },
+    {
+     "quien": "rosa",
+     "x": 250,
+     "y": 1850,
+     "e": 1.0,
+     "cara": "feliz",
+     "pose": "arriba",
+     "entra": "nada",
+     "z": 12
+    },
+    {
+     "quien": "kenia",
+     "x": 850,
+     "y": 1850,
+     "e": 1.0,
+     "cara": "feliz",
+     "pose": "arriba",
+     "entra": "nada",
+     "z": 12
+    },
+    {
+     "quien": "yunior",
+     "traje": "flow",
+     "extras": [
+      "cadena",
+      "reloj",
+      "lentes",
+      "tenis",
+      "arete"
+     ],
+     "cara": "feliz",
+     "pose": "brindis",
+     "x": 550,
+     "y": 1870,
+     "e": 1.28,
+     "sostiene": "botella",
+     "entra": "nada"
+    }
+   ],
+   "objs": [
+    {
+     "t": "etiqueta",
+     "txt": "ESPÉRATE...",
+     "x": 540,
+     "y": 1500,
+     "color": "azul",
+     "en": null,
+     "tam": 96
+    }
+   ],
+   "sfx": [
+    {
+     "en": null,
+     "t": "freno"
+    }
+   ]
+  },
+  {
+   "texto": "¿Ese no es el mismo que la semana pasada peleó por un *cupón* de *pizza?*",
+   "fondo": "cuarto",
+   "camara": [
+    1.02,
+    1.2,
+    560,
+    1050
+   ],
+   "pers": [
+    {
+     "quien": "yunior",
+     "traje": "casual",
+     "x": 600,
+     "y": 1830,
+     "e": 1.35,
+     "cara": "triste",
+     "pose": "sostiene",
+     "cambios": [
+      {
+       "en": "peleó",
+       "cara": "enojado"
+      }
+     ]
+    }
+   ],
+   "objs": [
+    {
+     "t": "etiqueta",
+     "txt": "HACE 7 DÍAS",
+     "x": 330,
+     "y": 1500,
+     "color": "rojo",
+     "en": "semana"
+    },
+    {
+     "t": "etiqueta",
+     "txt": "BOSTON",
+     "x": 290,
+     "y": 1640,
+     "color": "azul",
+     "en": "pasada"
+    }
+   ]
+  },
+  {
+   "texto": "En la calle eso tiene un nombre: *allantoso.* El que presume con lo que debe.",
+   "fondo": "madera",
+   "camara": [
+    1,
+    1.05
+   ],
+   "objs": [
+    {
+     "t": "libro",
+     "x": 540,
+     "y": 1080,
+     "e": 1.02,
+     "desde": 8,
+     "palabra": "allantoso",
+     "ej": [
+      "Yunior, del 15 al 30",
+      "de diciembre."
+     ],
+     "def": "el que presume con lo que debe."
+    },
+    {
+     "t": "etiqueta",
+     "txt": "ALLANTOSO",
+     "x": 540,
+     "y": 1690,
+     "color": "rojo",
+     "en": "allantoso",
+     "tam": 100
+    }
+   ]
+  },
+  {
+   "texto": "Y Yunior tiene *medalla* de oro.",
+   "fondo": "tarima",
+   "camara": [
+    1,
+    1.08,
+    540,
+    1100
+   ],
+   "pers": [
+    {
+     "quien": "yunior",
+     "traje": "flow",
+     "extras": [
+      "cadena",
+      "reloj",
+      "lentes",
+      "tenis",
+      "arete"
+     ],
+     "cara": "feliz",
+     "pose": "arriba",
+     "x": 540,
+     "y": 1340,
+     "e": 0.8,
+     "z": 30
+    }
+   ],
+   "objs": [
+    {
+     "t": "podio",
+     "x": 540,
+     "y": 1760,
+     "entra": "nada"
+    },
+    {
+     "t": "confeti",
+     "en": "medalla"
+    },
+    {
+     "t": "etiqueta",
+     "txt": "CAMPEÓN MUNDIAL",
+     "x": 540,
+     "y": 1690,
+     "color": "oro",
+     "en": "oro",
+     "tam": 72
+    }
+   ],
+   "sfx": [
+    {
+     "en": "medalla",
+     "t": "fiesta"
+    }
+   ]
+  },
+  {
+   "texto": "Allá duerme en un *sofá* prestado. Aquí pide *suite* con vista al *mar.*",
+   "activo": [
+    {
+     "en": "Allá",
+     "lado": 0
+    },
+    {
+     "en": "Aquí",
+     "lado": 1
+    }
+   ],
+   "lados": [
+    {
+     "fondo": "cuarto",
+     "rotulo": "ALLÁ",
+     "color": "azul",
+     "pers": [
+      {
+       "quien": "yunior",
+       "traje": "casual",
+       "x": 540,
+       "y": 1700,
+       "e": 1.02,
+       "cara": "cansado",
+       "pose": "frio"
+      }
+     ]
+    },
+    {
+     "fondo": "suite",
+     "rotulo": "AQUÍ",
+     "color": "rojo",
+     "pers": [
+      {
+       "quien": "yunior",
+       "traje": "flow",
+       "extras": [
+        "cadena",
+        "reloj",
+        "lentes",
+        "tenis",
+        "arete"
+       ],
+       "cara": "feliz",
+       "pose": "presume",
+       "x": 540,
+       "y": 1700,
+       "e": 1.02
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "texto": "Allá se *abriga* para no prender la calefacción. Aquí deja el *aire* prendido con la puerta abierta.",
+   "corte": "seco",
+   "activo": [
+    {
+     "en": "Allá",
+     "lado": 0
+    },
+    {
+     "en": "Aquí",
+     "lado": 1
+    }
+   ],
+   "lados": [
+    {
+     "fondo": "cuarto",
+     "rotulo": "ALLÁ",
+     "color": "azul",
+     "pers": [
+      {
+       "quien": "yunior",
+       "traje": "casual",
+       "x": 540,
+       "y": 1700,
+       "e": 1.02,
+       "cara": "triste",
+       "pose": "frio",
+       "cambios": [
+        {
+         "en": "abriga",
+         "traje": "delivery",
+         "extras": [
+          "gorro_lana",
+          "bufanda"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "fondo": "suite",
+     "rotulo": "AQUÍ",
+     "color": "rojo",
+     "pers": [
+      {
+       "quien": "yunior",
+       "traje": "flow",
+       "extras": [
+        "cadena",
+        "reloj",
+        "lentes",
+        "tenis",
+        "arete"
+       ],
+       "cara": "feliz",
+       "pose": "arriba",
+       "x": 540,
+       "y": 1700,
+       "e": 1.02
+      }
+     ],
+     "objs": [
+      {
+       "t": "etiqueta",
+       "txt": "18 °C",
+       "x": 540,
+       "y": 560,
+       "color": "teal",
+       "en": "aire",
+       "tam": 70
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "texto": "\"Mijo, ¿y es verdad que allá el dinero crece en las *matas?\"*",
+   "fondo": "sala",
+   "camara": [
+    1.02,
+    1.1,
+    400,
+    1000
+   ],
+   "pers": [
+    {
+     "quien": "tia",
+     "x": 310,
+     "y": 1840,
+     "e": 1.24,
+     "cara": "habla",
+     "pose": "saludo",
+     "habla": true
+    },
+    {
+     "quien": "yunior",
+     "traje": "flow",
+     "extras": [
+      "cadena",
+      "reloj",
+      "lentes",
+      "tenis",
+      "arete"
+     ],
+     "cara": "picaro",
+     "pose": "cadera",
+     "x": 790,
+     "y": 1840,
+     "e": 1.24,
+     "entra": "der"
+    }
+   ]
+  },
+  {
+   "texto": "\"¡Tía, uno lo *barre* con la *escoba!\"*",
+   "fondo": "sala",
+   "corte": "seco",
+   "camara": [
+    1.1,
+    1.16,
+    700,
+    1000
+   ],
+   "pers": [
+    {
+     "quien": "tia",
+     "x": 310,
+     "y": 1840,
+     "e": 1.24,
+     "cara": "sorpresa",
+     "pose": "cadera",
+     "entra": "nada"
+    },
+    {
+     "quien": "yunior",
+     "traje": "flow",
+     "extras": [
+      "cadena",
+      "reloj",
+      "lentes",
+      "tenis",
+      "arete"
+     ],
+     "cara": "feliz",
+     "pose": "arriba",
+     "x": 790,
+     "y": 1840,
+     "e": 1.24,
+     "habla": true,
+     "entra": "nada"
+    }
+   ],
+   "objs": [
+    {
+     "t": "billetes",
+     "en": "barre",
+     "n": 50,
+     "z": 8
+    }
+   ]
+  },
+  {
+   "texto": "Y no miente: él *barre.* Pero *oficinas.*",
+   "fondo": "oficina",
+   "flash": "oficinas",
+   "camara": [
+    1.02,
+    1.14
+   ],
+   "pers": [
+    {
+     "quien": "yunior",
+     "traje": "limpieza",
+     "extras": [
+      "guantes"
+     ],
+     "x": 480,
+     "y": 1790,
+     "e": 1.3,
+     "cara": "cansado",
+     "pose": "trapea",
+     "sostiene": "escoba"
+    }
+   ],
+   "objs": [
+    {
+     "t": "etiqueta",
+     "txt": "EL QUE BARRE",
+     "x": 470,
+     "y": 1560,
+     "color": "azul",
+     "en": "barre",
+     "tam": 76
+    }
+   ]
+  },
+  {
+   "texto": "Lo que no cuenta es que cada brindis va para la tarjeta,",
+   "fondo": "disco",
+   "pers": [
+    {
+     "quien": "yunior",
+     "traje": "flow",
+     "extras": [
+      "cadena",
+      "reloj",
+      "lentes",
+      "tenis",
+      "arete"
+     ],
+     "cara": "feliz",
+     "pose": "brindis",
+     "x": 520,
+     "y": 1830,
+     "e": 1.35,
+     "sostiene": "botella"
+    },
+    {
+     "quien": "rosa",
+     "x": 130,
+     "y": 1860,
+     "e": 1.05,
+     "cara": "feliz",
+     "pose": "arriba",
+     "z": 10
+    },
+    {
+     "quien": "tato",
+     "x": 940,
+     "y": 1860,
+     "e": 1.05,
+     "cara": "feliz",
+     "pose": "arriba",
+     "z": 10,
+     "entra": "der"
+    }
+   ],
+   "objs": [
+    {
+     "t": "etiqueta",
+     "txt": "+ $180",
+     "x": 540,
+     "y": 1600,
+     "color": "rojo",
+     "en": "brindis",
+     "tam": 110,
+     "giro": 5
+    }
+   ]
+  },
+  {
+   "texto": "y la tarjeta cobra *intereses.*",
+   "fondo": "vino",
+   "objs": [
+    {
+     "t": "contrato",
+     "x": 560,
+     "y": 520
+    },
+    {
+     "t": "bola",
+     "txt": "DEUDA",
+     "x": 330,
+     "y": 1500,
+     "en": "intereses"
+    },
+    {
+     "t": "etiqueta",
+     "txt": "CON INTERESES",
+     "x": 620,
+     "y": 1130,
+     "color": "rojo",
+     "en": "intereses",
+     "tam": 84
+    }
+   ]
+  },
+  {
+   "texto": "Llega enero, y enero no *brinda.*",
+   "fondo": "hielo",
+   "camara": [
+    1,
+    1.1,
+    540,
+    1000
+   ],
+   "objs": [
+    {
+     "t": "calendario",
+     "mes": "ENERO",
+     "dia": 2,
+     "sub": "SE ACABÓ",
+     "color": "hielo",
+     "x": 540,
+     "y": 1060,
+     "e": 1.35,
+     "en": "enero"
+    }
+   ]
+  },
+  {
+   "texto": "Adiós *yipeta,* adiós cadena, adiós *lentes,*",
+   "fondo": "calle",
+   "oscuro": 0.35,
+   "pers": [
+    {
+     "quien": "yunior",
+     "traje": "flow",
+     "extras": [
+      "cadena",
+      "reloj",
+      "lentes",
+      "tenis",
+      "arete"
+     ],
+     "cara": "triste",
+     "pose": "triste",
+     "x": 330,
+     "y": 1800,
+     "e": 1.15,
+     "cambios": [
+      {
+       "en": "cadena",
+       "quita": [
+        "cadena",
+        "reloj"
+       ]
+      },
+      {
+       "en": "lentes",
+       "quita": [
+        "lentes",
+        "arete"
+       ],
+       "cara": "triste"
+      }
+     ],
+     "auto": false
+    }
+   ],
+   "objs": [
+    {
+     "t": "yipeta",
+     "x": 720,
+     "y": 1700,
+     "e": 0.8,
+     "corre": 420,
+     "en": "yipeta",
+     "z": 10,
+     "entra": "nada"
+    }
+   ]
+  },
+  {
+   "texto": "adiós Santiago.",
+   "fondo": "mar",
+   "objs": [
+    {
+     "t": "avion",
+     "x": 500,
+     "y": 800,
+     "dir": -1,
+     "sube": 1
+    }
+   ]
+  },
+  {
+   "texto": "El sábado estaba en la tarima con el *micrófono* en la mano.",
+   "fondo": "disco",
+   "pers": [
+    {
+     "quien": "mili",
+     "x": 130,
+     "y": 1860,
+     "e": 1.02,
+     "cara": "feliz",
+     "pose": "arriba",
+     "z": 10
+    },
+    {
+     "quien": "primo",
+     "x": 950,
+     "y": 1860,
+     "e": 1.02,
+     "cara": "feliz",
+     "pose": "arriba",
+     "z": 10,
+     "entra": "der"
+    },
+    {
+     "quien": "yunior",
+     "traje": "flow",
+     "extras": [
+      "cadena",
+      "reloj",
+      "lentes",
+      "tenis",
+      "arete"
+     ],
+     "cara": "feliz",
+     "pose": "sostiene",
+     "x": 540,
+     "y": 1800,
+     "e": 1.35,
+     "habla": true
+    }
+   ],
+   "objs": [
+    {
+     "t": "etiqueta",
+     "txt": "SÁBADO",
+     "x": 540,
+     "y": 1600,
+     "color": "morado",
+     "en": "sábado",
+     "tam": 80
+    }
+   ]
+  },
+  {
+   "texto": "El lunes, a las *cinco* de la mañana, está frente a una torre de platos *sucios.*",
+   "fondo": "cocina",
+   "camara": [
+    1,
+    1.1,
+    540,
+    1000
+   ],
+   "pers": [
+    {
+     "quien": "yunior",
+     "traje": "cocina",
+     "extras": [
+      "redecilla",
+      "delantal",
+      "guantes"
+     ],
+     "pose": "friega",
+     "cara": "cansado",
+     "sostiene": "plato_sucio",
+     "x": 370,
+     "y": 1790,
+     "e": 1.28
+    }
+   ],
+   "objs": [
+    {
+     "t": "etiqueta",
+     "txt": "LUNES 5:00 AM",
+     "x": 350,
+     "y": 1560,
+     "color": "azul",
+     "en": "lunes",
+     "tam": 72
+    },
+    {
+     "t": "reloj",
+     "x": 850,
+     "y": 600,
+     "hora": 5,
+     "e": 0.85,
+     "en": "cinco"
+    },
+    {
+     "t": "torre",
+     "x": 830,
+     "y": 1760,
+     "n": 20,
+     "en": "torre",
+     "e": 1.15,
+     "z": 40
+    }
+   ]
+  },
+  {
+   "texto": "\"Yunior! Table nine is *waiting!\"*",
+   "fondo": "cocina",
+   "corte": "seco",
+   "camara": [
+    1.08,
+    1.12,
+    700,
+    1000
+   ],
+   "pers": [
+    {
+     "quien": "yunior",
+     "traje": "cocina",
+     "extras": [
+      "redecilla",
+      "delantal",
+      "guantes"
+     ],
+     "pose": "friega",
+     "cara": "sorpresa",
+     "sostiene": "plato_sucio",
+     "x": 300,
+     "y": 1810,
+     "e": 1.22,
+     "entra": "nada"
+    },
+    {
+     "quien": "chef",
+     "x": 770,
+     "y": 1840,
+     "e": 1.34,
+     "cara": "enojado",
+     "pose": "regaña",
+     "habla": true,
+     "entra": "der"
+    }
+   ]
+  },
+  {
+   "texto": "\"Yes, chef! Right *away,* chef!\"",
+   "fondo": "cocina",
+   "corte": "seco",
+   "camara": [
+    1.12,
+    1.16,
+    300,
+    1000
+   ],
+   "pers": [
+    {
+     "quien": "yunior",
+     "traje": "cocina",
+     "extras": [
+      "redecilla",
+      "delantal",
+      "guantes"
+     ],
+     "pose": "friega",
+     "cara": "feliz",
+     "sostiene": "plato_sucio",
+     "x": 300,
+     "y": 1810,
+     "e": 1.22,
+     "habla": true,
+     "entra": "nada"
+    },
+    {
+     "quien": "chef",
+     "x": 770,
+     "y": 1840,
+     "e": 1.34,
+     "cara": "enojado",
+     "pose": "cadera",
+     "entra": "nada"
+    }
+   ],
+   "objs": [
+    {
+     "t": "etiqueta",
+     "txt": "¡YES, CHEF!",
+     "x": 330,
+     "y": 1560,
+     "color": "rojo",
+     "en": "away",
+     "tam": 76
+    }
+   ]
+  },
+  {
+   "texto": "¡Mírenlo ahí! ¡El *inversionista!*",
+   "fondo": "negro",
+   "camara": [
+    1,
+    1.12,
+    540,
+    1000
+   ],
+   "pers": [
+    {
+     "quien": "yunior",
+     "traje": "cocina",
+     "extras": [
+      "redecilla",
+      "delantal",
+      "guantes"
+     ],
+     "pose": "sostiene2",
+     "cara": "triste",
+     "sostiene": null,
+     "x": 540,
+     "y": 1800,
+     "e": 1.35
+    }
+   ],
+   "objs": [
+    {
+     "t": "foco",
+     "x": 540,
+     "y": 1000,
+     "z": 1
+    },
+    {
+     "t": "etiqueta",
+     "txt": "INVERSIONISTA",
+     "x": 540,
+     "y": 1590,
+     "color": "oro",
+     "en": "inversionista",
+     "tam": 88
+    }
+   ]
+  },
+  {
+   "texto": "Ahora le quedan once *meses*",
+   "fondo": "nieve_ciudad",
+   "pers": [
+    {
+     "quien": "yunior",
+     "traje": "delivery",
+     "extras": [
+      "casco",
+      "bufanda",
+      "mochila"
+     ],
+     "x": 540,
+     "y": 1720,
+     "e": 1.2,
+     "cara": "cansado",
+     "pose": "frio"
+    }
+   ],
+   "objs": [
+    {
+     "t": "etiqueta",
+     "txt": "MARZO",
+     "x": 540,
+     "y": 1600,
+     "color": "azul",
+     "en": null,
+     "tam": 80
+    }
+   ]
+  },
+  {
+   "texto": "para pagar dos *semanas...*",
+   "fondo": "oficina",
+   "pers": [
+    {
+     "quien": "yunior",
+     "traje": "limpieza",
+     "extras": [
+      "guantes"
+     ],
+     "x": 500,
+     "y": 1790,
+     "e": 1.25,
+     "cara": "cansado",
+     "pose": "trapea",
+     "sostiene": "mopa"
+    }
+   ],
+   "objs": [
+    {
+     "t": "etiqueta",
+     "txt": "JULIO",
+     "x": 480,
+     "y": 1600,
+     "color": "verde",
+     "en": null,
+     "tam": 80
+    }
+   ]
+  },
+  {
+   "texto": "y volver a pedir *prestado* en octubre.",
+   "fondo": "banco",
+   "pers": [
+    {
+     "quien": "banquera",
+     "x": 720,
+     "y": 1560,
+     "e": 1.08,
+     "cara": "feliz",
+     "pose": "saludo",
+     "entra": "nada"
+    },
+    {
+     "quien": "yunior",
+     "traje": "casual",
+     "x": 300,
+     "y": 1860,
+     "e": 1.2,
+     "cara": "picaro",
+     "pose": "senala"
+    }
+   ],
+   "objs": [
+    {
+     "t": "etiqueta",
+     "txt": "OCTUBRE",
+     "x": 310,
+     "y": 1620,
+     "color": "rojo",
+     "en": "octubre",
+     "tam": 80
+    },
+    {
+     "t": "bola",
+     "txt": "OTRA VEZ",
+     "x": 830,
+     "y": 1640,
+     "en": "octubre",
+     "e": 0.9
+    }
+   ]
+  },
+  {
+   "texto": "Y ojo: *gozar* no es pecado. El que trabaja duro se merece su fiesta, su familia y su buen *sancocho.*",
+   "fondo": "sala",
+   "camara": [
+    1,
+    1.08,
+    540,
+    1100
+   ],
+   "pers": [
+    {
+     "quien": "tia",
+     "x": 170,
+     "y": 1830,
+     "e": 1.1,
+     "cara": "feliz",
+     "pose": "normal",
+     "z": 10
+    },
+    {
+     "quien": "abuelo",
+     "x": 915,
+     "y": 1830,
+     "e": 1.1,
+     "cara": "feliz",
+     "pose": "normal",
+     "z": 10,
+     "entra": "der"
+    },
+    {
+     "quien": "yunior",
+     "traje": "beisbol",
+     "x": 540,
+     "y": 1850,
+     "e": 1.25,
+     "cara": "feliz",
+     "pose": "sostiene",
+     "extras": [
+      "tenis"
+     ]
+    }
+   ],
+   "objs": [
+    {
+     "t": "etiqueta",
+     "txt": "CON LO SUYO",
+     "x": 540,
+     "y": 1690,
+     "color": "verde",
+     "en": "merece",
+     "tam": 84
+    }
+   ]
+  },
+  {
+   "texto": "El problema es montar una fiesta de *rico* con cartera de *enero.*",
+   "fondo": "tarima",
+   "camara": [
+    1,
+    1.1,
+    540,
+    1100
+   ],
+   "pers": [
+    {
+     "quien": "yunior",
+     "traje": "flow",
+     "extras": [
+      "cadena",
+      "reloj",
+      "lentes",
+      "tenis",
+      "arete"
+     ],
+     "cara": "feliz",
+     "pose": "arriba",
+     "x": 540,
+     "y": 1560,
+     "e": 1.15,
+     "cambios": [
+      {
+       "en": "enero",
+       "cara": "sorpresa"
+      }
+     ]
+    }
+   ],
+   "objs": [
+    {
+     "t": "publico"
+    },
+    {
+     "t": "bola",
+     "txt": "DEUDA",
+     "x": 860,
+     "y": 1500,
+     "en": "enero",
+     "e": 0.85
+    }
+   ]
+  },
+  {
+   "texto": "Eso no son vacaciones: es una *película,* y el productor es el *banco.*",
+   "fondo": "tarima",
+   "camara": [
+    1,
+    1.06,
+    540,
+    1000
+   ],
+   "pers": [
+    {
+     "quien": "yunior",
+     "traje": "flow",
+     "extras": [
+      "cadena",
+      "reloj",
+      "lentes",
+      "tenis",
+      "arete"
+     ],
+     "cara": "feliz",
+     "pose": "arriba",
+     "x": 540,
+     "y": 1690,
+     "e": 0.88
+    }
+   ],
+   "objs": [
+    {
+     "t": "publico",
+     "moviles": 1
+    },
+    {
+     "t": "marquesina",
+     "a": "YUNIOR",
+     "b": "LA PELÍCULA",
+     "x": 540,
+     "y": 660,
+     "e": 0.92,
+     "en": "película",
+     "hasta": "banco"
+    },
+    {
+     "t": "marquesina",
+     "a": "PRODUCE:",
+     "b": "EL BANCO, S. A.",
+     "x": 540,
+     "y": 660,
+     "e": 0.92,
+     "en": "banco"
+    },
+    {
+     "t": "confeti",
+     "en": "banco"
+    }
+   ],
+   "sfx": [
+    {
+     "en": "banco",
+     "t": "fiesta"
+    }
+   ]
+  },
+  {
+   "texto": "Etiqueta a ese pana que ya está *buscando* *vuelo.*",
+   "fondo": "sala",
+   "camara": [
+    1.05,
+    1.18,
+    540,
+    1000
+   ],
+   "pers": [
+    {
+     "quien": "tato",
+     "x": 540,
+     "y": 1840,
+     "e": 1.4,
+     "cara": "picaro",
+     "pose": "sostiene",
+     "sostiene": "telefono"
+    }
+   ],
+   "objs": [
+    {
+     "t": "etiqueta",
+     "txt": "@TU PANA",
+     "x": 540,
+     "y": 1600,
+     "color": "teal",
+     "en": "pana",
+     "tam": 84
+    }
+   ]
+  },
+  {
+   "texto": "Sin pique, que aquí se relaja con *cariño.*",
+   "fondo": "sala",
+   "corte": "seco",
+   "camara": [
+    1,
+    1.05
+   ],
+   "pers": [
+    {
+     "quien": "tato",
+     "x": 540,
+     "y": 1840,
+     "e": 1.25,
+     "cara": "feliz",
+     "pose": "abraza",
+     "entra": "nada"
+    },
+    {
+     "quien": "tia",
+     "x": 200,
+     "y": 1850,
+     "e": 1.12,
+     "cara": "feliz",
+     "z": 10
+    },
+    {
+     "quien": "abuelo",
+     "x": 890,
+     "y": 1850,
+     "e": 1.12,
+     "cara": "feliz",
+     "z": 10,
+     "entra": "der"
+    }
+   ],
+   "objs": [
+    {
+     "t": "corazones",
+     "en": "relaja"
+    }
+   ]
+  },
+  {
+   "texto": "Y si vienes en diciembre, ven con lo *tuyo.* Que tu gente te quiere a *ti,* no a la yipeta.",
+   "fondo": "calle",
+   "camara": [
+    1,
+    1.12,
+    540,
+    1200
+   ],
+   "pers": [
+    {
+     "quien": "kenia",
+     "x": 130,
+     "y": 1800,
+     "e": 0.98,
+     "cara": "feliz",
+     "pose": "arriba",
+     "z": 5
+    },
+    {
+     "quien": "primo",
+     "x": 950,
+     "y": 1800,
+     "e": 0.98,
+     "cara": "feliz",
+     "pose": "arriba",
+     "z": 5,
+     "entra": "der"
+    },
+    {
+     "quien": "tia",
+     "x": 285,
+     "y": 1860,
+     "e": 1.08,
+     "cara": "feliz",
+     "pose": "saludo",
+     "en": "gente",
+     "z": 12
+    },
+    {
+     "quien": "abuelo",
+     "x": 810,
+     "y": 1860,
+     "e": 1.08,
+     "cara": "feliz",
+     "pose": "normal",
+     "en": "gente",
+     "z": 12,
+     "entra": "der"
+    },
+    {
+     "quien": "yunior",
+     "traje": "beisbol",
+     "extras": [
+      "tenis"
+     ],
+     "x": 545,
+     "y": 1870,
+     "e": 1.28,
+     "cara": "feliz",
+     "pose": "arriba",
+     "auto": false
+    }
+   ],
+   "objs": [
+    {
+     "t": "confeti",
+     "en": "ti"
+    },
+    {
+     "t": "corazones",
+     "en": "ti"
+    },
+    {
+     "t": "etiqueta",
+     "txt": "CON LO TUYO",
+     "x": 540,
+     "y": 1690,
+     "color": "verde",
+     "en": "tuyo",
+     "tam": 88,
+     "hasta": "gente"
+    }
+   ]
+  }
+ ]
+}

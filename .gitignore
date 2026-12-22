@@ -1,0 +1,7 @@
+.tmp/
+__pycache__/
+sonidos.json
+tiempos_prueba.json
+*.wav
+!audio/*.wav
+voz/*.mp3
