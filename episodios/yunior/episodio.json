@@ -778,7 +778,7 @@
    ]
   },
   {
-   "texto": "En la calle eso tiene un nombre: *allantoso.* El que presume con lo que debe.",
+   "texto": "En la calle eso tiene un nombre: el *paquetero.* El que presume con lo que debe.",
    "fondo": "madera",
    "camara": [
     1,
@@ -790,8 +790,8 @@
      "x": 540,
      "y": 1080,
      "e": 1.02,
-     "desde": 8,
-     "palabra": "allantoso",
+     "desde": 9,
+     "palabra": "paquetero",
      "ej": [
       "Yunior, del 15 al 30",
       "de diciembre."
@@ -800,11 +800,11 @@
     },
     {
      "t": "etiqueta",
-     "txt": "ALLANTOSO",
+     "txt": "PAQUETERO",
      "x": 540,
      "y": 1690,
      "color": "rojo",
-     "en": "allantoso",
+     "en": "paquetero",
      "tam": 100
     }
    ]
