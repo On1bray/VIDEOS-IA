@@ -25,7 +25,7 @@ def frases(ep):
 def recorta(x,sr):
     m=max(1,int(.02*sr)); e=np.array([np.sqrt((x[i:i+m]**2).mean()) for i in range(0,len(x)-m,m)]); k=np.where(e>max(.006,e.max()*.03))[0]
     return x if not len(k) else x[max(0,(k[0]-2)*m):min(len(x),(k[-1]+5)*m)]
-a=argparse.ArgumentParser();a.add_argument('dir');a.add_argument('--ref');a.add_argument('--tmp',required=True);a.add_argument('--parte',default='0/1');a.add_argument('--unir',action='store_true');a.add_argument('--exag',type=float,default=.65);a.add_argument('--cfg',type=float,default=.4);a.add_argument('--velocidad',type=float,default=1.0);a.add_argument('--solo');a.add_argument('--semilla',type=int,default=11);o=a.parse_args()
+a=argparse.ArgumentParser();a.add_argument('dir');a.add_argument('--ref');a.add_argument('--tmp',required=True);a.add_argument('--parte',default='0/1');a.add_argument('--unir',action='store_true');a.add_argument('--exag',type=float,default=.65);a.add_argument('--cfg',type=float,default=.4);a.add_argument('--velocidad',type=float,default=1.0);a.add_argument('--solo');a.add_argument('--pausa',type=float,default=.38);a.add_argument('--semilla',type=int,default=11);o=a.parse_args()
 ep=json.load(open(o.dir+'/episodio.json'));F=frases(ep);os.makedirs(o.tmp,exist_ok=True)
 if not o.unir:
     import torch; p,n=map(int,o.parte.split('/'));torch.set_num_threads(max(1,os.cpu_count()//n))
@@ -69,5 +69,5 @@ for j,f in enumerate(F):
         for q in range(i,k): e=c+max(.02,(b0-a0))*L[q-i]/sum(L);ts[q]=[c,e];c=e
         i=k
     for (s,k,_),(q,e) in zip(f,ts): T[s][k]=[round(t+q,3),round(t+max(e,q+.05),3)]
-    pausa=.10 if tx[-1].endswith(',') else .24; au+= [x,np.zeros(int(pausa*SR))]; t+=d+pausa
+    pausa=.10 if tx[-1].endswith(',') else o.pausa; au+= [x,np.zeros(int(pausa*SR))]; t+=d+pausa
 wavfile.write(o.dir+'/voz.wav',SR,(np.concatenate(au)*32767).astype(np.int16)); json.dump(dict(total=round(t+1.1,2),escenas=T),open(o.dir+'/tiempos.json','w'));print('duración',round(t,1));[print('REVISAR',m) for m in malas]
