@@ -25,7 +25,7 @@ def frases(ep):
 def recorta(x,sr):
     m=max(1,int(.02*sr)); e=np.array([np.sqrt((x[i:i+m]**2).mean()) for i in range(0,len(x)-m,m)]); k=np.where(e>max(.006,e.max()*.03))[0]
     return x if not len(k) else x[max(0,(k[0]-2)*m):min(len(x),(k[-1]+5)*m)]
-a=argparse.ArgumentParser();a.add_argument('dir');a.add_argument('--ref');a.add_argument('--tmp',required=True);a.add_argument('--parte',default='0/1');a.add_argument('--unir',action='store_true');a.add_argument('--exag',type=float,default=.65);a.add_argument('--cfg',type=float,default=.4);a.add_argument('--velocidad',type=float,default=1.0);a.add_argument('--solo');o=a.parse_args()
+a=argparse.ArgumentParser();a.add_argument('dir');a.add_argument('--ref');a.add_argument('--tmp',required=True);a.add_argument('--parte',default='0/1');a.add_argument('--unir',action='store_true');a.add_argument('--exag',type=float,default=.65);a.add_argument('--cfg',type=float,default=.4);a.add_argument('--velocidad',type=float,default=1.0);a.add_argument('--solo');a.add_argument('--semilla',type=int,default=11);o=a.parse_args()
 ep=json.load(open(o.dir+'/episodio.json'));F=frases(ep);os.makedirs(o.tmp,exist_ok=True)
 if not o.unir:
     import torch; p,n=map(int,o.parte.split('/'));torch.set_num_threads(max(1,os.cpu_count()//n))
@@ -35,7 +35,7 @@ if not o.unir:
     for j in sel:
         s=f'{o.tmp}/{j:03d}.wav'
         if os.path.exists(s) and not o.solo: continue
-        tx=' '.join(w for _,_,w in F[j]).replace('"','').strip(); tx=re.sub(r',$','.',tx); en=bool(ING.search(tx)); torch.manual_seed(11+j)
+        tx=' '.join(w for _,_,w in F[j]).replace('"','').strip(); tx=re.sub(r',$','.',tx); en=bool(ING.search(tx)); torch.manual_seed(o.semilla+j)
         w=m.generate(tx,language_id='en' if en else 'es',audio_prompt_path=o.ref,exaggeration=o.exag,cfg_weight=o.cfg,temperature=.7)
         wavfile.write(s,m.sr,(np.clip(w.squeeze().numpy(),-1,1)*32000).astype(np.int16)); print(j,round(w.shape[-1]/m.sr,1),tx,flush=True)
     sys.exit()
@@ -47,7 +47,11 @@ for j,f in enumerate(F):
     if o.velocidad!=1: subprocess.run(['ffmpeg','-v','error','-y','-i',src,'-af',f'atempo={o.velocidad}',f'{o.tmp}/v.wav'],check=True);src=f'{o.tmp}/v.wav'
     sr,x=wavfile.read(src);x=recorta(x/32768,sr);d=len(x)/sr;wavfile.write(f'{o.tmp}/r.wav',sr,(x*32767).astype(np.int16))
     tx=[w for _,_,w in f]; en=bool(ING.search(' '.join(tx)))
-    seg,_=W.transcribe(f'{o.tmp}/r.wav',language='en' if en else 'es',word_timestamps=True,initial_prompt=' '.join(tx)); H=[w for s in seg for w in s.words]
+    def oye(guia):
+        seg,_=W.transcribe(f'{o.tmp}/r.wav',language='en' if en else 'es',word_timestamps=True,initial_prompt=guia); H=[w for s in seg for w in s.words]
+        return difflib.SequenceMatcher(None,norm(''.join(tx)),norm(''.join(w.word for w in H))).ratio(),H
+    q,H=oye(' '.join(tx))
+    if q<.93: q,H=max((q,H),oye(None),key=lambda z:z[0])       # con guía a veces se salta palabras: escucha otra vez sin ella
     A=[norm(w) for w in tx];B=[norm(w.word) for w in H];ts=[None]*len(A)
     for op,i1,i2,j1,j2 in difflib.SequenceMatcher(None,A,B,autojunk=False).get_opcodes():
         if op=='equal' or (op=='replace' and i2-i1==j2-j1):
