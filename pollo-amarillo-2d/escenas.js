@@ -7,15 +7,15 @@ const ent=(a,b,T=TT)=>cl((T-a)/(b-a)),en=(a,b)=>TT>=a&&TT<b,tem=(a,k=18,d=.35)=>
 const mx=(A,B,t)=>{const o={};for(const k of new Set([...Object.keys(A),...Object.keys(B)])){const u=A[k],v=B[k];if(Array.isArray(u||v))o[k]=[0,1].map(i=>lerp((u||v)[i],(v||u)[i],t));else if(typeof(u??v)=='number'&&!['fd','ka','kf','r','ca'].includes(k))o[k]=lerp(u??0,v??0,t);else o[k]=t<.45?u:v;if(o[k]===undefined)delete o[k]}return o};
 const mxE=(A,B,t)=>{const o={};for(const k of new Set([...Object.keys(A),...Object.keys(B)])){const u=A[k],v=B[k],z=k=='ip'||k=='ab'?1:0;if(typeof(u??v)=='number')o[k]=lerp(u??z,v??z,cl(t));else o[k]=t<.45?u:v;if(o[k]===undefined)delete o[k]}return o};
 // claves: [segundo,pose,expresion]. op: w fase al caminar, corre, p ajustes de pose, e ajustes de cara, exa/exf objeto en mano
-const act=(id,X,Y,s,m,K,op={})=>{let i=0;while(i<K.length-1&&TT>=K[i+1][0])i++;const k=K[i],ka=K[Math.max(0,i-1)];let u=i?cl((TT-k[0])/.24):1;
+let OCU=null;const act=(id,X,Y,s,m,K,op={})=>{if(id==OCU)return;let i=0;while(i<K.length-1&&TT>=K[i+1][0])i++;const k=K[i],ka=K[Math.max(0,i-1)];let u=i?cl((TT-k[0])/.24):1;
  let p=mx({h:0,t:0,c:0,...POSE[ka[1]]},{h:0,t:0,c:0,...POSE[k[1]]},u<1?reb(u):1),e=mxE(EX[ka[2]],EX[k[2]],u*1.6),f=id.charCodeAt(0)*1.7,v=voz(id)*(op.mudo?0:1);
  p={...p,...(op.p||{})};p.c+=Math.sin(Q*.055+f)*1.3+v*-3.2;p.t+=Math.sin(Q*.04+f)*.7;p.sx=(1-u)*(i?.05:0)*Math.sin(u*6)+Math.sin(Q*.09+f)*.004+v*-.012;const B=Math.sin(Q*.09+f)*2.4;p.a=[p.a[0],p.a[1]+B-v*7];p.f=[p.f[0]+v*4,p.f[1]+B-v*9];
  if(op.w!=null){const w=op.w,A=op.corre?86:54;p.pa=(p.pa||0)+Math.sin(w)*A+18;p.pf=(p.pf||0)-Math.sin(w)*A-18;p.la=Math.max(0,Math.cos(w))*(op.corre?62:30);p.lf=Math.max(0,-Math.cos(w))*(op.corre?62:30);p.ga=-Math.max(0,-Math.sin(w))*-.4*(op.corre?1.4:1);p.h=(p.h||0)+(op.corre?18:6)-Math.abs(Math.cos(w))*(op.corre?14:7);if(op.corre){p.t=15;if(!op.man){p.a=[-20-Math.sin(w)*110,-96];p.f=[70+Math.sin(w)*110,-110];p.ma=p.mf='puno';p.fd=0}}else if(op.braz){p.a=[-80-Math.sin(w)*46,-4];p.f=[84+Math.sin(w)*46,-8]}}
- const bl=(Q+Math.floor(f*13))%97,o={...e,...(op.e||{}),op:v,q:Q,m,parp:bl<4&&!(e.pl>.9)&&!op.fijo,exa:op.exa,exf:op.exf,nosom:op.nosom};
- x.save();x.translate(X,Y);x.scale(s*m,s);x.translate(0,-(PL*2+22)+(p.h||0));if(window.REG){const M=x.getTransform(),A=(p.t+0)*Math.PI/180,hx_=Math.sin(A)*374,hy_=-Math.cos(A)*374;REG.push([id,M.a*hx_+M.c*hy_+M.e,M.b*hx_+M.d*hy_+M.f,Math.hypot(M.a,M.b)*85,DAT[id]?DAT[id][Q]||0:0])}if(op.alfa!=null)x.globalAlpha=op.alfa;muneco(id,p,o);x.restore()};
+ const bl=(Q+Math.floor(f*13))%97,o={...e,...(op.e||{}),op:v,q:Q,m,parp:bl<4&&!(e.pl>.9)&&!op.fijo,exa:op.exa,exf:op.exf,nosom:op.nosom,ropa:op.ropa,baj:op.baj};
+ x.save();x.translate(X,Y);x.scale(s*m,s);x.translate(0,-(PL*2+22)+(p.h||0));if(window.REG&&!op.mudo&&!OCU){const M=x.getTransform(),A=(p.t+0)*Math.PI/180,hx_=Math.sin(A)*374,hy_=-Math.cos(A)*374;REG.push([id,M.a*hx_+M.c*hy_+M.e,M.b*hx_+M.d*hy_+M.f,Math.hypot(M.a,M.b)*85,DAT[id]?DAT[id][Q]||0:0])}if(op.alfa!=null)x.globalAlpha=op.alfa;muneco(id,p,o);x.restore()};
 const ob=(k,r=0,s=1,dx=0,dy=0)=>({dib:()=>{x.save();x.translate(dx,dy);x.rotate(r);x.scale(s,s);OB[k](Q);x.restore()}}),obA=(k,r=0,s=1)=>({pre:()=>{x.save();x.rotate(r);x.translate(18,0);x.rotate(0);x.scale(s,s);OB[k](Q);x.restore()}});
 const PLL=(X,Y,s,o={},m=1,r=0)=>g(X,Y,s,()=>pollo({q:Q,...o}),r,m);
-const ESC=[
+const VIE=[
 // 1. la comida familiar: aparece el pollo
 [0,1.93,(t,d)=>cam(540,960,1.02+.10*sua(t/d),()=>{fondo('comedor');const u=sua((t-.85)/.3);if(u>0)brilla(540,1000,900*u,Q,.45);
  act('T',165,1620,1.02,1,[[0,'quieto','feliz'],[1.0,'arriba','hambre']]);act('S',400,1560,.95,1,[[0,'cintura','feliz'],[1.06,'boca','susto']]);act('M',690,1560,.95,-1,[[0,'cintura','feliz'],[1.1,'hombros','feliz']]);act('B',925,1620,1.0,-1,[[0,'barriga','feliz'],[1.0,'arriba','hambre']]);
@@ -136,4 +136,3 @@ const ESC=[
  if(!a)g(560,1800,1.46,()=>perro({modo:'tirado',x:TT<78.1?1:0,q:Q,verde:.3*(1-ent(78.1,78.3)),len:TT<78.1?1:0,ip:1.2,al:14,mx:.8,sm:1}));
  PLL(X,1640-Math.abs(Math.sin(Q*(a?.9:.45)))*(a?70:26),.98,{ex:a?'susto':'malo',op:a?.8:0,gafas:!a,br:a?[1+.6*Math.sin(Q*1.2),1-.6*Math.sin(Q*1.2)]:[.2,.2],pn:Math.sin(Q*.45)*.6,pf:-Math.sin(Q*.45)*.6,t:a?10:0});
  if(a){g(lerp(330,1250,v*v*.75+v*.25),1800-Math.abs(Math.sin(Q*.6))*50,1.5,()=>perro({q:Q,paso:Q*.85,op:.9,len:.8,sm:1,ip:1.2,co:.8,al:8}));polvo(420,1810,ent(78.45,79.1),420,9,'#f0d2a4');ralla(Q,900,1700,'#fff',-110)}})}]];
-const TRAN=[22.0,37.5,50.35];
