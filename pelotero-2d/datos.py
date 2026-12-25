@@ -80,7 +80,7 @@ for a,b,kk in shots:
                 j,d,K,p=keep[x];q=ids4[y];K=K.copy();K[:,:2]=(T[n][:,:2]@K[:,:2].T).T+T[n][:,2]
                 K[(K[:,2]<.35)]=np.nan
                 if q=='P' and kk=='A' and n<=790:K[7:]=np.nan  # medio cuerpo tapado por el scout
-                if q=='S' and (921<=n<=938 or 2602<n<2832):continue
+                if q=='S' and (921<=n<=938 or 1507<n<1545 or 2602<n<2832):continue
                 R[q][i]=K;ult[q]=(n,w(n,p))
     for q in ids:
         if q not in 'PSLN':
