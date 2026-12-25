@@ -1,0 +1,10 @@
+{
+  "name": "videos-ia",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "dependencies": {
+    "playwright": "^1.49.0",
+    "three": "0.188.0"
+  }
+}

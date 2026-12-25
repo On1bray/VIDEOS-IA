@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Figura SVG</title>
+<style>html,body{margin:0;height:100%}body{display:grid;place-items:center}svg{width:min(100vw,56.25vh);height:auto;display:block}</style>
+</head>
+<body>
+<svg id="lienzo" viewBox="0 0 1080 1920" role="img"></svg>
+<script type="module">
+import {crearEstilo,poner,paso} from './motor.js';
+const q=new URLSearchParams(location.search);
+const num=(k,d)=>q.has(k)?Number(q.get(k)):d;
+const estilo=crearEstilo({piel:q.get('piel')||undefined,pielOscura:q.get('pielOscura')||undefined,ropa:q.get('ropa')||undefined,pantalon:q.get('pantalon')||undefined,peloColor:q.get('pelo')||undefined,gafas:q.get('gafas')==='1',pestanas:q.get('pestanas')==='1',falda:q.get('falda')==='1',corto:q.get('corto')==='1',mangaLarga:q.get('mangaLarga')==='1'});
+const fondo=q.get('fondo')||'#bfe3f2';
+document.body.style.background=fondo;
+const svg=document.getElementById('lienzo');
+svg.setAttribute('viewBox',q.get('viewBox')||'0 0 1080 1920');
+function cuadro(ms){
+  const t=num('t',ms/1000);
+  const camina=num('camina',0);
+  const p=camina?paso(t,camina):{};
+  svg.innerHTML=`<rect x="-2000" y="-2000" width="5000" height="5000" fill="${fondo}"/>`+poner({estilo,t,feliz:num('feliz',0),gafas:num('gafasBaja',1),giro:num('giro',0),inclinacion:num('inclinacion',0),manoIzquierda:[-230,520+40*Math.sin(t*2.2),'abierta'],manoDerecha:[230,520+40*Math.cos(t*2.2),'abierta'],...p},num('x',540),num('y',760),num('escala',.95));
+  if(!q.has('t'))requestAnimationFrame(cuadro);
+}
+requestAnimationFrame(cuadro);
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+.tmp/
+__pycache__/
+node_modules/
+*.mp4
+*.mp3
+*.wav
+*.png
+*.jpg
+sonidos.json
+tiempos_prueba.json
+*.woff2
+*.ttf

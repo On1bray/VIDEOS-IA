@@ -1,0 +1,109 @@
+{
+  "palabras": {
+    "cadena": {
+      "extra": "cadena"
+    },
+    "cadenas": {
+      "extra": "cadena"
+    },
+    "reloj": {
+      "extra": "reloj"
+    },
+    "lentes": {
+      "extra": "lentes"
+    },
+    "gafas": {
+      "extra": "lentes"
+    },
+    "tenis": {
+      "extra": "tenis"
+    },
+    "aretes": {
+      "extra": "arete"
+    },
+    "gorra": {
+      "extra": "gorra_azul"
+    },
+    "casco": {
+      "extra": "casco"
+    },
+    "bufanda": {
+      "extra": "bufanda"
+    },
+    "guantes": {
+      "extra": "guantes"
+    },
+    "delantal": {
+      "extra": "delantal"
+    },
+    "medalla": {
+      "extra": "medalla"
+    },
+    "seda": {
+      "traje": "elegante"
+    },
+    "microfono": {
+      "sostiene": "microfono"
+    },
+    "botella": {
+      "sostiene": "botella"
+    },
+    "maleta": {
+      "sostiene": "maleta"
+    },
+    "cupon": {
+      "sostiene": "cupon"
+    },
+    "telefono": {
+      "sostiene": "telefono"
+    },
+    "sancocho": {
+      "sostiene": "sancocho"
+    },
+    "mopa": {
+      "sostiene": "mopa"
+    }
+  },
+  "uniformes": {
+    "cocina / lavaplatos": {
+      "traje": "cocina",
+      "extras": [
+        "redecilla",
+        "delantal",
+        "guantes"
+      ],
+      "sostiene": "plato_sucio",
+      "pose": "friega"
+    },
+    "delivery / repartidor": {
+      "traje": "delivery",
+      "extras": [
+        "casco",
+        "bufanda",
+        "mochila"
+      ]
+    },
+    "limpieza de oficinas": {
+      "traje": "limpieza",
+      "extras": [
+        "guantes"
+      ],
+      "sostiene": "mopa",
+      "pose": "trapea"
+    },
+    "ropa elegante": {
+      "traje": "elegante",
+      "extras": [
+        "cadena",
+        "reloj",
+        "lentes",
+        "tenis",
+        "arete"
+      ],
+      "pose": "presume"
+    },
+    "en su casa": {
+      "traje": "casual"
+    }
+  }
+}
