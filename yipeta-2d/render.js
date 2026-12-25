@@ -1,0 +1,9 @@
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');
+(async()=>{const [,,modo,out,arg,w='1080',e='1.5']=process.argv; const D=__dirname,ty={'.js':'text/javascript','.html':'text/html','.json':'application/json','.ttf':'font/ttf'};
+const s=http.createServer((q,r)=>{const f=path.join(D,decodeURIComponent(q.url.split('?')[0]));fs.readFile(f,(er,b)=>{if(er){r.statusCode=404;return r.end()}r.setHeader('content-type',ty[path.extname(f)]||'application/octet-stream');r.end(b)})}).listen(0,'127.0.0.1');await new Promise(r=>s.on('listening',r));
+const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--disable-web-security']});const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('console',m=>/error|warn/i.test(m.type())&&console.log(m.text().slice(0,900)));p.on('pageerror',e=>console.log('ERR',e.stack.slice(0,600)));
+let T0=Date.now();await p.goto(`http://127.0.0.1:${s.address().port}/index.html?w=${w}&e=${e}`);await p.waitForFunction('window.listo',null,{timeout:170000});console.log('listo',Date.now()-T0);
+const g=(f,u)=>fs.writeFileSync(f,Buffer.from(u.split(',')[1],'base64'));
+if(modo=='libre'){for(const [i,v] of JSON.parse(arg).entries()){T0=Date.now();g(`${out}${i}.jpg`,await p.evaluate(v=>window.libre(...v),v));console.log(i,Date.now()-T0)}}
+else{let L=arg.includes('-')?(()=>{const [r,k='1']=arg.split('/'),[a,c]=r.split('-').map(Number);return Array.from({length:Math.ceil((c-a)/k)},(_,i)=>a+i*k)})():arg.split(',').map(Number);for(const n of L){const f=`${out}/${String(n).padStart(4,'0')}.jpg`;if(fs.existsSync(f))continue;g(f+'.t',await p.evaluate(n=>window.cuadro(n),n));fs.renameSync(f+'.t',f)}console.log('ms/cuadro',(Date.now()-T0)/L.length)}
+await b.close();s.close()})();
