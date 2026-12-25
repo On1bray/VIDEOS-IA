@@ -1,5 +1,6 @@
 import {T,motor} from './motor.js'; import {construir,anima,G} from './escena.js'; import {E} from './entorno.js';
 G.E=E; G.humoK=t=>t>57?Math.min(1,(t-57)/2):.25; G.fuegoK=t=>t<56?1:Math.max(.35,1-(t-56)/3);
+{const d=new URLSearchParams(location.search).get('den');if(d)G.den=d==='1';}
 const q=new URLSearchParams(location.search),W=+q.get('w')||1080,H=W*16/9,M=motor(W,H,+q.get('e')||1.5); const {S,F}=await construir(); M.sombra(S);
 let R=null; try{R=await(await fetch('camara.json')).json()}catch(e){}
 const cam=new T.PerspectiveCamera(45,9/16,.04,200);
