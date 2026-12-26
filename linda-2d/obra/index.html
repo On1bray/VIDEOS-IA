@@ -1,0 +1,8 @@
+<!DOCTYPE html><meta charset=utf-8><style>body{margin:0;background:#000}@font-face{font-family:Lilita;src:url(lilita.ttf)}@font-face{font-family:Mont;font-weight:800;src:url(montserrat-latin-800-normal.woff2)}@font-face{font-family:Mont;font-weight:600;src:url(montserrat-latin-600-normal.woff2)}</style><canvas width=1080 height=1920></canvas>
+<script src=lib.js></script><script src=telas.js></script><script src=cabeza.js></script><script src=cuerpo.js></script><script src=fondos.js></script><script src=toma.js></script>
+<script>
+// 60 cuadros por segundo; RIT cuadra el baile con el ritmo de la cancion
+const RIT=.992,CV=document.querySelector('canvas'),CX=CV.getContext('2d');const nDe=k=>Math.min(1059,1+k/60/RIT*30);
+window.cuadro=k=>{usa(CX);escena(k>=10000?k-10000:nDe(k));return CV.toDataURL('image/jpeg',.95)};
+monta().then(()=>window.listoYa=1);
+</script>

@@ -1,0 +1,4 @@
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');
+(async()=>{const s=http.createServer((q,r)=>{fs.readFile(path.join(__dirname,q.url.split('?')[0]),(e,b)=>{r.setHeader('content-type',{'.js':'text/javascript','.html':'text/html'}[path.extname(q.url)]||'application/octet-stream');r.end(b||'')})}).listen(0);await new Promise(r=>s.on('listening',r));
+const b=await chromium.launch(),p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.stack.slice(0,500)));await p.goto(`http://127.0.0.1:${s.address().port}/pru.html`);
+const u=await p.evaluate(async f=>{await document.fonts.load('800 30px Mont');return (0,eval)(f)},fs.readFileSync(process.argv[2],'utf8'));fs.writeFileSync(process.argv[3],Buffer.from(u.split(',')[1],'base64'));await b.close();s.close()})();

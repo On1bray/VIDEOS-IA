@@ -1,0 +1,12 @@
+// node bz.js persona a b : blazepose heavy sobre un recorte guiado
+const M='../conet/npm/node_modules/',tf=require(M+'@tensorflow/tfjs-core'),{loadGraphModel}=require(M+'@tensorflow/tfjs-converter'),w=require(M+'@tensorflow/tfjs-backend-wasm'),fs=require('fs'),jpeg=require(M+'jpeg-js');require(M+'@tensorflow/tfjs-backend-cpu');
+const load=f=>({load:async()=>{const j=JSON.parse(fs.readFileSync(f+'.json')),b=fs.readFileSync(f+'.bin');return{modelTopology:j.modelTopology,format:j.format,weightSpecs:j.weightsManifest.flatMap(x=>x.weights),weightData:b.buffer.slice(b.byteOffset,b.byteOffset+b.length)}}});
+const CAJ=JSON.parse(fs.readFileSync('cajas.json'));
+const caja=(K,n)=>{const k=Object.keys(K).map(Number).sort((a,b)=>a-b);let i=0;while(i<k.length-1&&k[i+1]<=n)i++;const a=K[k[i]],b=K[k[Math.min(i+1,k.length-1)]],t=k[i+1]?Math.max(0,(n-k[i])/(k[i+1]-k[i])):0;return a.map((v,j)=>v+(b[j]-v)*t)};
+(async()=>{w.setWasmPaths(__dirname+'/../conet/npm/node_modules/@tensorflow/tfjs-backend-wasm/dist/');await tf.setBackend('wasm');await tf.ready();const m=await loadGraphModel(load(M+'@vladmandic/human-models/models/blazepose-heavy'));
+const id=process.argv[2],a=+process.argv[3],b=+process.argv[4],st=+process.argv[5]||1,out={};const t0=Date.now();if(process.argv[6])console.log(m.outputs.map(o=>o.name+JSON.stringify(o.shape)));
+for(let n=a;n<=b;n+=st){const p=jpeg.decode(fs.readFileSync(`luz/${String(n).padStart(4,'0')}.jpg`),{useTArray:true});let[x0,y0,x1,y1]=caja(CAJ[id],n);const c=[(x0+x1)/2,(y0+y1)/2],R=Math.max(x1-x0,y1-y0)*1.22;const d=new Float32Array(256*256*3);
+ for(let v=0;v<256;v++)for(let u=0;u<256;u++){const X=c[0]+(u/255-.5)*R,Y=c[1]+(v/255-.5)*R,xi=Math.floor(X),yi=Math.floor(Y);if(xi<0||yi<0||xi>714||yi>760)continue;const fx=X-xi,fy=Y-yi,i=(yi*716+xi)*4;for(let q=0;q<3;q++)d[(v*256+u)*3+q]=((p.data[i+q]*(1-fx)+p.data[i+4+q]*fx)*(1-fy)+(p.data[i+2864+q]*(1-fx)+p.data[i+2868+q]*fx)*fy)/255}
+ const t=tf.tensor4d(d,[1,256,256,3]);let r=await m.executeAsync(t);if(!Array.isArray(r))r=[r];let L=null,S=0;for(const z of r){if(z.size==195)L=await z.data();else if(z.size==1)S=(await z.data())[0];z.dispose()}t.dispose();
+ const o=[];for(let i=0;i<33;i++){const sg=v=>1/(1+Math.exp(-v));o.push([+(c[0]+(L[i*5]/256-.5)*R).toFixed(1),+(c[1]+(L[i*5+1]/256-.5)*R).toFixed(1),+sg(L[i*5+3]).toFixed(2),+(L[i*5+2]/256*R).toFixed(1)])}out[n]={s:+S.toFixed(2),o}}
+fs.writeFileSync(`bz_${id}_${a}.json`,JSON.stringify(out));console.log(id,a,'ms',(Date.now()-t0)/Object.keys(out).length)})()
