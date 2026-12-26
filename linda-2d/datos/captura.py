@@ -9,7 +9,32 @@ CB=json.load(open('camb.json'));SW=[(11,12),(13,14),(15,16),(17,18),(19,20),(21,
 MAL=json.load(open('mal.json')) if glob.glob('mal.json') else {}
 def suave(v,s,lim=(3,13)):
     # v[n,...] ; rapido -> filtro corto, lento -> filtro largo
-    v=med(v,(3,)+(1,)*(v.ndim-1),mode='nearest');a=g(v,1.0,axis=0,mode='nearest');b=g(v,4.5,axis=0,mode='nearest');sp=np.gradient(g(v,1.8,axis=0,mode='nearest'),axis=0);sp=np.sqrt((sp**2).sum(-1,keepdims=True)) if v.ndim==3 else abs(sp);w=np.clip((sp/s-lim[0])/(lim[1]-lim[0]),0,1);w=g(w,2,axis=0,mode='nearest');return b+(a-b)*w
+    v=med(v,(3,)+(1,)*(v.ndim-1),mode='nearest');a=g(v,.9,axis=0,mode='nearest');b=g(v,SIG,axis=0,mode='nearest');sp=np.gradient(g(v,1.8,axis=0,mode='nearest'),axis=0);sp=np.sqrt((sp**2).sum(-1,keepdims=True)) if v.ndim==3 else abs(sp);w=np.clip((sp/s-lim[0])/(lim[1]-lim[0]),0,1);w=g(w,2,axis=0,mode='nearest');return b+(a-b)*w
+SIG=1.35
+FLOW={'A':1.15,'B':.8,'C':.3}  # cuanto se marca de mas el golpe (0 = tal cual el video)
+FJ=json.load(open('flujo.json'))
+def flow(X,s,p,i,N):
+    # el rebote al ritmo se marca; se promedia con el flujo optico donde los dos coinciden; los pies quedan plantados
+    P=X.copy();hi=lambda v:g(v,1.7,axis=0,mode='nearest')-g(v,7,axis=0,mode='nearest');t=lambda v,m:m*np.tanh(v/m);Fz=FJ.get(f'{p}{i+1}');gn=FLOW[p]
+    def banda(js,z):
+        h=hi(X[:,js].mean(1))
+        if Fz and Fz['N']==list(N):
+            f=np.nan_to_num(np.array(Fz['z'][z][1],float))
+            if i in(1,3,5):f=None
+            if f is not None:
+                f=hi(f)
+                for e in(0,1):
+                    if h[:,e].std()>.1 and np.corrcoef(h[:,e],f[:,e])[0,1]>.6:h[:,e]=(h[:,e]+f[:,e])/2
+        return h
+    H=banda([23,24],'H');S=banda([11,12],'S');C=banda([7,8],'C');H,S,C=t(H*gn,s*30),t(S*gn,s*30),t(C*gn,s*30)
+    # contrapeso: cuando la cadera va a un lado, el pecho cede un poco al otro
+    S[:,0]-=H[:,0]*.25;C[:,0]-=H[:,0]*.12
+    sx=t(hi(X[:,11]-X[:,12])*gn,s*18);hx=t(hi(X[:,23]-X[:,24])*gn,s*14)
+    P[:,[23,24]]+=H[:,None];P[:,11]+=S+sx/2;P[:,12]+=S-sx/2;P[:,23]+=hx/2;P[:,24]-=hx/2;P[:,:11]+=C[:,None]
+    P[:,13]+=S*.9+sx*.35;P[:,14]+=S*.9-sx*.35
+    for j in(15,17,19,21,16,18,20,22):P[:,j]+=S*.75
+    P[:,25]+=H*.8;P[:,26]+=H*.8
+    return P
 def uw(a):return np.unwrap(a)
 OUT={}
 for p in 'ABC':
@@ -37,20 +62,20 @@ for p in 'ABC':
             for j in range(33):
                 for e in(0,1):X[:,j,e]=np.interp(t,t[ok],X[ok,j,e])
                 Z[:,j]=np.interp(t,t[ok],Z[ok,j])
-        X=suave(X,s);Z=g(med(Z,(5,1),mode='nearest'),3,axis=0,mode='nearest')
+        Q=X;X=suave(Q,s);SIG=2.6;X[:,27:33]=suave(Q[:,27:33],s);SIG=1.35;X=flow(X,s,p,i,N);Z=g(med(Z,(5,1),mode='nearest'),3,axis=0,mode='nearest')
         H=(X[:,23]+X[:,24])/2;S=(X[:,11]+X[:,12])/2;C=(X[:,7]+X[:,8])/2
         # giro: por el ancho de los hombros, el lado lo da la profundidad y la nariz
         wd=(X[:,11,0]-X[:,12,0])/s/168;wh=(X[:,23,0]-X[:,24,0])/s/95;nz=(X[:,0,0]-C[:,0])/s;zz=np.arctan2(Z[:,11]-Z[:,12],X[:,11,0]-X[:,12,0])
         lado=np.sign(g(np.clip(nz/20,-1,1)*.7+np.sin(zz)*.5,6,mode='nearest'))
-        cw=np.clip(g(wd,3,mode='nearest'),-1,1);yt=np.arctan2(g(lado*np.sqrt(1-cw**2),4,mode='nearest'),cw)
-        chh=np.clip(g(wh*.5+wd*.5,4,mode='nearest'),-1,1);yc=np.arctan2(g(lado*np.sqrt(1-chh**2),4,mode='nearest'),chh)
+        cw=np.clip(g(wd,1.6,mode='nearest'),-1,1);yt=np.arctan2(g(lado*np.sqrt(1-cw**2),2.2,mode='nearest'),cw)
+        chh=np.clip(g(wh*.5+wd*.5,1.8,mode='nearest'),-1,1);yc=np.arctan2(g(lado*np.sqrt(1-chh**2),2.2,mode='nearest'),chh)
         # cabeza
         hz=np.arctan2(Z[:,7]-Z[:,8],X[:,7,0]-X[:,8,0]);ew=(X[:,7,0]-X[:,8,0])/s;hy=np.arctan2(g(np.clip(nz/42,-1,1),2.5,mode='nearest'),g(np.clip(ew/60,-1,1),2.5,mode='nearest'))
         r=lambda u,v,k=1:np.arctan2((X[:,u,1]-X[:,v,1]),(X[:,u,0]-X[:,v,0]))
         def rollo(u,v,c):
             d=X[:,u]-X[:,v];sg=np.where(c>=0,1,-1);return np.clip(np.arctan2(d[:,1]*sg,np.maximum(abs(d[:,0]),s*60)),-.6,.6)*np.clip(abs(c)*1.4,0,1)
-        v=S-H;L=np.hypot(*v.T);al=np.arctan2(v[:,0],-v[:,1]);tl=np.clip(L/(226*s),.45,1.12);rs=rollo(11,12,cw);rh=rollo(23,24,chh);a0=g(rh*.6+al*.45,1.5,mode='nearest');a1=g(rs*.75+al*1.0,1.5,mode='nearest')
-        cv=C-S;ca=np.arctan2(cv[:,0],-cv[:,1]);er=np.clip(rollo(7,8,np.where(ew>=0,1,-1)*np.clip(abs(ew)/50,0,1)),-.5,.5);rol=g(np.clip(er*.7+ca*.45,-.75,.75),1.5,mode='nearest')
+        v=S-H;L=np.hypot(*v.T);al=np.arctan2(v[:,0],-v[:,1]);tl=np.clip(L/(226*s),.45,1.12);rs=rollo(11,12,cw);rh=rollo(23,24,chh);sw=(g(H[:,0],1.5,mode='nearest')-g(H[:,0],7,mode='nearest'))/s;sw=.2*np.tanh(sw*.02/.2);a0=g(rh*.9+al*.45+sw,.8,mode='nearest');a1=g(rs*1.0+al*1.0-sw*.5,.8,mode='nearest')
+        cv=C-S;ca=np.arctan2(cv[:,0],-cv[:,1]);er=np.clip(rollo(7,8,np.where(ew>=0,1,-1)*np.clip(abs(ew)/50,0,1)),-.5,.5);rol=g(np.clip(er*.8+ca*.6-np.roll(sw,2)*.45,-.75,.75),1.1,mode='nearest')
         # lado al que mira la cara: cambia solo cuando el giro es claro
         e=g(np.where(True,nz,0)-(0),5,mode='nearest');ld=[];q=1 if np.median(e[:12])>=0 else -1
         for z in e:
@@ -99,6 +124,9 @@ for p in OUT:
     for n in OUT[p]:OUT[p][n]=OUT[p][n]+[0]
 for k,F in PI.items():
     ns=sorted(map(int,F));a0_,b0_=SEG[int(k[1])-1]
+    if k in('A7','B7','A8','B8'): # la cintura en el piso: mismo golpe, mas marcado
+        h=np.array([F[str(n)]['H'] for n in ns],float);u=g(h,.8,axis=0,mode='nearest')-g(h,7,axis=0,mode='nearest');m_=ESC[k[0]][int(k[1])-1]*46;am=np.array([1. if (n>556 or k!='A7') and not(k[1]=='8' and n>715) and n>530 else 0. for n in ns]);am=g(am,3,mode='nearest')[:,None];u=m_*np.tanh(u*.75/m_)*am
+        for q_,n in enumerate(ns):F[str(n)]['H']=(h[q_]+u[q_]).tolist()
     for n in ns:
         r=rec(k,n,F[str(n)]);o=OUT[k[0]].get(n);w=1.
         if o and ns[0]>a0_:w=min(w,(n-ns[0]+1)/(3 if k=='A7' else 5))
@@ -132,6 +160,7 @@ for k,js in BR.items():
                 if j in('mD','mI'): # la mano sigue la direccion del antebrazo
                     an=float(np.arctan2(o[e+1]-o[e-1],o[e]-o[e-2]));h=13 if j=='mD' else 14;d=(an-o[h]+pi_)%(2*pi_)-pi_;o[h]=round(o[h]+d*w*.8,3)
 for n,o in OUT['C'].items():
+    if 319<=n<=379:o[17]=o[18]=-20
     i=[z for z,(a,b) in enumerate(SEG) if a<=n<=b][0]
     if i in(1,3,5,7):
         a=SEG[i][0];x=np.array([OUT['C'].get(m,o)[0] for m in range(a,n+1)]);dist=np.abs(np.diff(x)).sum()/o[2] if len(x)>1 else 0;m2=OUT['C'].get(n+4,o);m1=OUT['C'].get(n-4,o);vel=(m2[0]-m1[0])/8/o[2];am=np.clip(abs(vel)/6,0,1);dr=np.sign(vel) or 1;fa=dist/170*np.pi

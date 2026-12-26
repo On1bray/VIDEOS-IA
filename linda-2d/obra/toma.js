@@ -30,7 +30,7 @@ const pose=(id,d,ex={})=>{const n0=ex.n||0;const pt=i=>[d[20+i*2],d[21+i*2]],q={
  q.D=br(-1,0,1,10,d[13],d[15],d[17],ex.pD);q.I=br(1,2,3,11,d[14],d[16],d[18],ex.pI);if(ex.zD!=null)q.D.z=ex.zD;if(ex.zI!=null)q.I.z=ex.zI;
  if(!PS&&id!='C')juntas(id,q,L_,c);
  if(id=='A'&&!PS)q.sube=Math.max(q.sube,.62*ss(0,1,cl((Math.max(-d[21],-d[25])-140)/80)));
- const pi=(l,k,t,p,z)=>{const H=rot([l*46*Math.cos(q.yc),0],q.a0),T=pt(t),R=[l*46*Math.cos(q.yc),0],Kn=mas(pt(k),men(H,R),.5);return{K:men(Kn,H),T:men(T,H),P:men(pt(p),H),z}};
+ const pi=(l,k,t,p,z)=>{const H=rot([l*46*Math.cos(q.yc),0],q.a0),T=pt(t),R=[l*46*Math.cos(q.yc),0],Kn=mas(pt(k),men(H,R),.5);if(!PS&&id!='C'){const v=men(T,H),n=men(Kn,H),L=v[0]*v[0]+v[1]*v[1]||1,e=(n[0]*v[0]+n[1]*v[1])/L,b=men(n,[v[0]*e,v[1]*e]),bl=Math.hypot(...b)||1,k=26*Math.tanh(bl*.6/26)/bl;Kn[0]+=b[0]*k;Kn[1]+=b[1]*k}return{K:men(Kn,H),T:men(T,H),P:men(pt(p),H),z}};
  q.PD=pi(-1,4,5,6,d[19]);q.PI=pi(1,7,8,9,-d[19]);
  const LD=LADO(id,n0,d[44]);q.cab={yaw:d[9],rol:d[10],p:hcab,k:.93*TAM(id,n0),m:LD>=0?1:-1,ap:.7+.3*Math.min(1,Math.abs(LD)),esp:ESP(id,ex.n||0,ex.ref),...ex.cab};return q};
 // media de tres instantes muy juntos: quita el temblor sin frenar el movimiento
