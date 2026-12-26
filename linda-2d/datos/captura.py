@@ -159,6 +159,10 @@ for k,js in BR.items():
                 for t in(0,1):o[e+t]=round(float(o[e+t]+(u[t]-o[e+t])*w),1)
                 if j in('mD','mI'): # la mano sigue la direccion del antebrazo
                     an=float(np.arctan2(o[e+1]-o[e-1],o[e]-o[e-2]));h=13 if j=='mD' else 14;d=(an-o[h]+pi_)%(2*pi_)-pi_;o[h]=round(o[h]+d*w*.8,3)
+for n in range(165,190): # se le ve la espalda todo el tramo
+    o=OUT['B'][n];w=min(1,(190-n)/8)
+    for q in(3,4):o[q]=round(float(o[q]+((-2.7-o[q]+np.pi)%(2*np.pi)-np.pi)*w),4)
+for n in range(165,212):OUT['B'][n][17]=OUT['B'][n][18]=-20 # de espaldas: los brazos van por delante del pecho
 for n,o in OUT['C'].items():
     if 319<=n<=379:o[17]=o[18]=-20
     i=[z for z,(a,b) in enumerate(SEG) if a<=n<=b][0]
@@ -167,6 +171,26 @@ for n,o in OUT['C'].items():
         for q,(b0,l) in enumerate(((28,-1),(34,1))):
             back=np.cos(o[3])<0;hx=46*np.cos(o[4])*l;w=np.sin(fa+(0 if q==0 else np.pi));lift=max(0,np.cos(fa+(0 if q==0 else np.pi)));kx=hx+am*(w*70+18)*dr;ty=384-am*lift*34;tx=hx*1.1+am*w*150*dr
             o[b0:b0+6]=[round(float(e),1) for e in(kx,192-am*lift*8,tx,ty,tx+(38*dr if am>.3 else l*(-12 if back else 12)),ty+(12 if am>.3 else 22))]
+# ---- piernas y giro donde otra persona las tapaba en el video: se toman del tramo vecino en que si se ven; las rodillas siguen a la cadera
+def tapado(p,a,b,ref,fin=6,giro=True):
+    O_=OUT[p];M_=np.array([[O_[n][0]+O_[n][28+2*j]*O_[n][2] for j in range(6)]+[O_[n][1]+O_[n][29+2*j]*O_[n][2] for j in range(6)] for n in ref]).mean(0);Hm=np.array([O_[n][:2] for n in ref]).mean(0);gy=[float(np.arctan2(np.mean([np.sin(O_[n][q]) for n in ref]),np.mean([np.cos(O_[n][q]) for n in ref]))) for q in(3,4)]
+    for n in range(a,b+1):
+        o=O_[n];w=1.
+        if a>SEG[[z for z,(u,v) in enumerate(SEG) if u<=a<=v][0]][0]:w=min(w,(n-a+1)/fin)
+        if b<SEG[[z for z,(u,v) in enumerate(SEG) if u<=b<=v][0]][1]:w=min(w,(b-n+1)/fin)
+        w=w*w*(3-2*w)
+        for j in range(6):
+            f=.75 if j in(0,3) else 0
+            for e in(0,1):
+                v=(M_[j+6*e]+f*(o[e]-Hm[e])-o[e])/o[2];o[28+2*j+e]=round(float(o[28+2*j+e]+(v-o[28+2*j+e])*w),1)
+        if giro:
+            for q,k_ in((3,0),(4,1)):o[q]=round(float(o[q]+((gy[k_]-o[q]+np.pi)%(2*np.pi)-np.pi)*w),4)
+tapado('A',165,197,range(196,211));tapado('A',487,499,range(476,488))
+def puente(p,a,b):
+    O_=OUT[p];ab=lambda n:np.array([[O_[n][0]+O_[n][28+2*j]*O_[n][2],O_[n][1]+O_[n][29+2*j]*O_[n][2]] for j in range(6)]);A_,B_=ab(a),ab(b)
+    for n in range(a+1,b):
+        o=O_[n];t=(n-a)/(b-a);t=t*t*(3-2*t);v=(A_+(B_-A_)*t-np.array(o[:2]))/o[2];o[28:40]=[round(float(e),1) for e in v.ravel()]
+puente('B',190,209)
 # ---- muñecas: giro seguido, sin brincos; la mano que se voltea lo hace en varios cuadros
 wr=lambda d:(d+pi_)%(2*pi_)-pi_
 def bl(d):s=np.sign(d);a=abs(d);return s*np.where(a<1.25,a,1.25*(pi_-a)/(pi_-1.25))

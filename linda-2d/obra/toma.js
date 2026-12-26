@@ -39,15 +39,17 @@ const poseS=(id,d,ex)=>{const n=ex.n,q=pose(id,d,ex),s=SEG.find(z=>n<z[1]+1),L=[
  for(const k of['D','I']){const M=v(z=>z[k].M),E=v(z=>z[k].E),A=v(z=>[Math.cos(z[k].h.ang),Math.sin(z[k].h.ang)]);q[k].M=M;q[k].E=E;q[k].h.ang=Math.atan2(A[1],A[0])}
  q.cab.p=v(z=>z.cab.p);return q};
 const CEN={};
-const reflC=n=>{const d=dato('C',530);if(!d||n<534||n>650)return;const X=[[534,604],[548,592],[566,588],[584,590],[600,560],[616,585],[632,556],[650,572]];let i=0;while(i<X.length-2&&X[i+1][0]<n)i++;const u=ss(0,1,cl((n-X[i][0])/(X[i+1][0]-X[i][0]))),q=pose('C',d,{n,ref:1});q.yt=q.yc=2.7;q.cab.esp=true;q.cab.rol=.12*Math.sin(n*.2);q.sinP=1;x.save();x.translate(lerp(X[i][1],X[i+1][1],u),322+2*Math.sin(n*.39));x.scale(.2,.2);muneco('C',q);x.restore()};
+const reflC=n=>{if(FUERA.has('C'))return;const d=dato('C',530);if(!d||n<534||n>650)return;const X=[[534,604],[548,592],[566,588],[584,590],[600,560],[616,585],[632,556],[650,572]];let i=0;while(i<X.length-2&&X[i+1][0]<n)i++;const u=ss(0,1,cl((n-X[i][0])/(X[i+1][0]-X[i][0]))),q=pose('C',d,{n,ref:1});q.yt=q.yc=2.7;q.cab.esp=true;q.cab.rol=.12*Math.sin(n*.2);q.sinP=1;x.save();x.translate(lerp(X[i][1],X[i+1][1],u),322+2*Math.sin(n*.39));x.scale(.2,.2);muneco('C',q);x.restore()};
 // a quien se le ve la nuca en cada toma
 const ESP=(id,n,ref)=>{let e=false;const i=SEG.findIndex(s=>n<s[1]+1);if(id=='B')e=i==1||i==3||i==5;if(id=='C')e=i==3||(i==1&&n>186)||i==0||i==4&&n<416;if(ref)return i==8?false:!e;if(id=='A'&&i==6&&n>=521)e=true;if(id=='B'&&i==7)e=n<731;if(id=='B'&&i==6)e=n<634;return e};
 const bri=n=>{const a=Math.floor(n)-1,t=n-1-a;return BRI[a]+((BRI[a+1]??BRI[a])-BRI[a])*t};
 const sombra=(X,Y,r,a=.38)=>som(X,Y,r,r*.17,a);
-const pers=(id,n,ex={})=>{const d=dato(id,n);if(!d)return;ex={...ex,n};const q=poseS(id,d,ex);if(!ex.sinS)for(const k of['PD','PI']){const H=rot([(k=='PD'?-1:1)*46*Math.cos(q.yc),0],q.a0),T=mas(H,q[k].T);sombra(d[0]+T[0]*d[2],d[1]+(T[1]+26)*d[2],66*d[2]/.5)}
+// el de los shorts (no baila) queda fuera del video
+const FUERA=new Set(['C']);
+const pers=(id,n,ex={})=>{if(FUERA.has(id))return;const d=dato(id,n);if(!d)return;ex={...ex,n};const q=poseS(id,d,ex);if(!ex.sinS)for(const k of['PD','PI']){const H=rot([(k=='PD'?-1:1)*46*Math.cos(q.yc),0],q.a0),T=mas(H,q[k].T);sombra(d[0]+T[0]*d[2],d[1]+(T[1]+26)*d[2],66*d[2]/.5)}
  x.save();x.translate(d[0],d[1]);x.scale(d[2],d[2]);muneco(id,q);x.restore()};
 // reflejo en el espejo: el mismo muñeco visto por detras y volteado
-const refl=(id,n,ex={})=>{const d=dato(id,n);if(!d)return;const r=d.slice(),k=.52;for(let i=0;i<12;i++)r[20+i*2]*=-1;r[3]=Math.PI-d[3];r[4]=Math.PI-d[4];r[5]*=-1;r[6]*=-1;r[7]*=-1;r[9]=Math.PI-d[9];r[10]*=-1;r[11]*=-1;r[13]=Math.PI-d[13];r[14]=Math.PI-d[14];r[15]*=-1;r[16]*=-1;r[17]*=-1;r[18]*=-1;r[19]*=-1;r[44]*=1;const q=pose(id,r,{n,ref:1});q.cab.m*=-1;q.sinP=1;const X=356+(d[0]-356)*.55,Y=330+(d[1]-385)*.45;x.save();x.translate(X,Y);x.scale(-d[2]*k,d[2]*k);muneco(id,q);x.restore()};
+const refl=(id,n,ex={})=>{if(FUERA.has(id))return;const d=dato(id,n);if(!d)return;const r=d.slice(),k=.52;for(let i=0;i<12;i++)r[20+i*2]*=-1;r[3]=Math.PI-d[3];r[4]=Math.PI-d[4];r[5]*=-1;r[6]*=-1;r[7]*=-1;r[9]=Math.PI-d[9];r[10]*=-1;r[11]*=-1;r[13]=Math.PI-d[13];r[14]=Math.PI-d[14];r[15]*=-1;r[16]*=-1;r[17]*=-1;r[18]*=-1;r[19]*=-1;r[44]*=1;const q=pose(id,r,{n,ref:1});q.cab.m*=-1;q.sinP=1;const X=356+(d[0]-356)*.55,Y=330+(d[1]-385)*.45;x.save();x.translate(X,Y);x.scale(-d[2]*k,d[2]*k);muneco(id,q);x.restore()};
 const parp=(n,f)=>{const t=(n*.0333+f)%3.1;return t<.12?0:1};
 function escena(n){const i=SEG.findIndex(s=>n<s[1]+1),s=SEG[i],A=s[2]=='A',b=bri(n);
  x.setTransform(1,0,0,1,0,0);x.fillStyle='#1a0a04';x.fillRect(0,0,1080,1920);
