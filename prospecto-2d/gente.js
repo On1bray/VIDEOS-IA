@@ -109,14 +109,14 @@ const cuerpoSombra=(X,Y,w)=>{x.save();x.globalAlpha=.30;x.translate(X,Y);x.scale
 // p: igual que en el pelotero + MA/MF (manos por puntos, respecto a la cadera), KA/KF lado del codo, FN/FF pies
 function gente(id,p,o){const HN=[-44,0],HF=[42,0],fy=PL*2+22-p.h,FN=p.FN||[-60+p.pa,fy-(p.la||0)],FF=p.FF||[62+p.pf,fy-10-(p.lf||0)],m=o.m||1,esq=p.v;
  if(!o.sinSombra)cuerpoSombra((FN[0]+FF[0])/2+16,fy+18,Math.abs(FF[0]-FN[0])/2+130);
- const pie=(H,F,k,g,osc)=>{const T=[F[0]-4,F[1]-22],q=p.rec?mez(H,T,.5):rod(H,T,k);piernaP(id,H,q,T,osc,()=>(p.v?zapNE:zapN)(id,F,g||0))};
- const Q=()=>{pie(HF,FF,p.kF||1,p.gF,true);pie(HN,FN,p.kN||(p.r==2?-1:1),p.gN,false)};
+ const pie=(H,F,k,g,osc,mo)=>{let T=[F[0]-4,F[1]-22],q=p.rec?mez(H,T,.5):rod(H,T,k);if(mo){q=mez(q,mo[0],p.mo.w);T=mez(T,mo[1],p.mo.w);F=[T[0]+4,T[1]+22];g=(g||0)*(1-p.mo.w)+mo[2]*p.mo.w}piernaP(id,H,q,T,osc,()=>(p.v?zapNE:zapN)(id,F,g||0))};
+ const Q=()=>{pie(HF,FF,p.kF||1,p.gF,true,p.mo&&p.mo.pf);pie(HN,FN,p.kN||(p.r==2?-1:1),p.gN,false,p.mo&&p.mo.pa)};
  if(!p.arriba)Q();
  x.save();x.rotate(p.t*Math.PI/180);const inv=q=>{const a=-p.t*Math.PI/180;return[q[0]*Math.cos(a)-q[1]*Math.sin(a),q[0]*Math.sin(a)+q[1]*Math.cos(a)]};
  const SN=[-TOR.ho+(p.v?-14:8),-222],SF=[TOR.ho+(p.v?14:-10),-222];
  const pza=q=>o.obj&&o.obj[q]?(M,a)=>{if(o.obj[q]=='bola')bola(M);else{x.save();x.translate(M[0],M[1]);x.rotate(-p.t*Math.PI/180);guanteA([0,6],0,1.15);x.restore()}}:null;
- const bra=(S,A,Mp,k,t,s,ex,osc)=>{let E,M;if(Mp){M=alcance(S,inv(Mp),LB+LA-2);E=codo(S,M,k)}else{E=mas(S,pol(A[0],LB));M=mas(E,pol(A[1],LA))}brazoP(id,S,E,M,t,s,ex,osc)};
- const lej=()=>bra(SF,p.f,p.MF,p.KF||-1,p.mf,p.sf??1,pza('f'),!p.v&&!p.fd),cer=()=>bra(SN,p.a,p.MA,p.KA||1,p.ma,p.sa??-1,pza('a'));
+ const bra=(S,A,Mp,k,t,s,ex,osc,mo)=>{let E,M;if(Mp){M=alcance(S,inv(Mp),LB+LA-2);E=codo(S,M,k)}else{E=mas(S,pol(A[0],LB));M=mas(E,pol(A[1],LA))}if(mo){E=mez(E,mo[0],p.mo.w);M=mez(M,mo[1],p.mo.w)}brazoP(id,S,E,M,t,s,ex,osc)};
+ const lej=()=>bra(SF,p.f,p.MF,p.KF||-1,p.mf,p.sf??1,pza('f'),!p.v&&!p.fd,p.mo&&p.mo.f),cer=()=>bra(SN,p.a,p.MA,p.KA||1,p.ma,p.sa??-1,pza('a'),false,p.mo&&p.mo.a);
  if(p.v){const ade=(q,M)=>M?0:Math.abs(q[0])>24&&Math.abs(q[0])<100||Math.abs(q[1])>70&&Math.abs(q[0])<100;const A=p.dv??(ade(p.a)?1:0),B=p.dw??(ade(p.f)?1:0);if(B)lej();if(A)cer();
   PO([[-92,-50],[92,-50],[100,14],[30,40],[-30,40],[-100,14]],PJ.a,null,0);torso(true,m);
   {const w=36;PO([[-w,-340],[w,-340],[w+4,-294],[-w-4,-294]],PER[id].piel,null,0);L([[-w,-336],[-w-3,-296]],NE,G1);L([[w,-336],[w+3,-296]],NE,G1);const K=[[-48,-300],[-20,-288],[20,-288],[48,-300]];lineas(K,NE,17);lineas(K,PJ.v,10)}
@@ -133,11 +133,11 @@ function gente(id,p,o){const HN=[-44,0],HF=[42,0],fy=PL*2+22-p.h,FN=p.FN||[-60+p
 // ---------- lagartijas
 const palmaP=(id,p,g,s=1)=>{const c=PER[id];x.save();x.translate(...p);x.rotate(g);x.scale(s,1);P(camino([[-20,-22],[14,-20],[20,-8],[40,-14],[46,-8],[28,2],[52,2],[54,10],[30,10],[46,20],[42,26],[20,20],[24,32],[16,35],[4,22],[-6,26],[-22,16]],.36),c.piel,NE,3.4);x.restore()};
 // de lado, cabeza a la derecha, espalda hacia la camara. u: 0 abajo, 1 arriba. ab: apertura de piernas; cb giro de la cabeza
-function flexL(id,p,o){const u=p.u,Y=-(112+150*u),S=[0,Y],A=[-690,-46],an=Math.atan2(A[1]-S[1],A[0]-S[0]),H=[Math.cos(an)*296,Y+Math.sin(an)*296-14*(p.cu||0)];
+function flexL(id,p,o){const u=p.u,c=p.cin??.35,Y=-(112+150*u)-5*(c-.4),S=[0,Y],A=[-690+(p.ac||0),-46],Hy=mx0(-62,-(172+40*u),c),dy=Hy-Y,H=[-Math.sqrt(Math.max(1,296*296-dy*dy)),Hy],cc=Math.max(0,Math.min(1,c));
  x.save();x.globalAlpha=.32;x.translate(-280,26);x.scale(1,.12);EL(0,0,480,330,'#04200c',null,0);x.restore();
  const ab=p.ab??70,g=Math.atan2(A[1]-H[1],A[0]-H[0]);
  const T2=[A[0]+(p.fx||30),A[1]-ab],T1=[A[0],A[1]+(p.ny||6)];
- const pr=(h,T,osc,k)=>{const K=p.fd&&osc?mas(mez(h,T,.52),[0,-(p.fd)]):mez(h,T,.5),gg=Math.atan2(T[1]-K[1],T[0]-K[0]);piernaP(id,h,K,T,osc,()=>{x.save();x.translate(T[0]+Math.cos(gg)*18,T[1]+Math.sin(gg)*18);x.rotate(gg-Math.PI/2);x.scale(k,1);zapN(id,[0,22]);x.restore()})};
+ const pr=(h,T,osc,k)=>{const K=mas(mez(h,T,.5),[0,(p.fd&&osc?-p.fd:0)+(1-cc)*(osc?6:16)-Math.max(0,c-1.2)*40]),gg=Math.atan2(T[1]-K[1],T[0]-K[0]);piernaP(id,h,K,T,osc,()=>{x.save();x.translate(T[0]+Math.cos(gg)*18,T[1]+Math.sin(gg)*18);x.rotate(gg-Math.PI/2);x.scale(k,1);zapN(id,[0,22]);x.restore()})};
  pr([H[0]-6,H[1]-30],T2,true,-1);
  // brazo lejano: codo hacia atras y arriba
  const loc=Math.atan2(S[1]-H[1],S[0]-H[0]),Sf=[S[0]-52,S[1]-46],Mf=[S[0]+64,-40],Sn=[S[0]-58,S[1]+40],Mn=[S[0]-20,22];
@@ -147,9 +147,9 @@ function flexL(id,p,o){const u=p.u,Y=-(112+150*u),S=[0,Y],A=[-690,-46],an=Math.a
  const cab=()=>{x.save();const cx=S[0]+128,cy=S[1]-40+(p.ch||0);x.translate(cx,cy);x.rotate((p.cb??38)*Math.PI/180);x.scale(.98,.98);x.translate(0,-10);CAB[id](o);x.restore()};
  cab();{const E=codo(Sn,Mn,-1);palmaP(id,mas(Mn,[8,12]),.15,1);brazoP(id,Sn,E,Mn,'nada',1)}}
 // de frente a la camara, cuerpo hacia el fondo. dx: hacia donde quedan los pies
-function flexF(id,p,o){const u=p.u,dx=p.dx||0,Sy=-(118+128*u),hy=Sy-86-20*(1-u);
+function flexF(id,p,o){const u=p.u,c=p.cin??.35,dx=p.dx||0,Sy=-(118+128*u)-4*(c-.4),hy=-(118+128*u)-58-20*(1-u)-74*c;
  x.save();x.globalAlpha=.32;x.translate(dx*.3,10);x.scale(1,.2);EL(0,0,250,260,'#04200c',null,0);x.restore();
- const H=k=>[dx*.55+k*50,hy+6],T=k=>[dx+k*(p.sp||175),hy-(p.lv||66)-(k>0?0:0)];
+ const H=k=>[dx*.55+k*50,hy+6],T=k=>[dx+k*(p.sp||175),-(118+128*u)-86-20*(1-u)-(p.lv||66)-16];
  for(const k of[1,-1]){const h=H(k),t=T(k),K=mez(h,t,.5);zapS(id,[t[0]+k*6,t[1]-24],k*.25,.86);tubo([{p:cono(h,54,K,43),t:TEX.mu,a:mez(h,K,-.5),b:K,L:PL},{p:cono(K,42,t,30),t:TEX.es,a:K,b:t,L:PL}],k>0)}
  // espalda en escorzo
  const q=[[-108,Sy-6],[-92,Sy-58],[dx*.5-88,hy-30],[dx*.55-60,hy-52],[dx*.55,hy-60],[dx*.55+60,hy-52],[dx*.5+88,hy-30],[92,Sy-58],[108,Sy-6],[80,Sy+44],[0,Sy+58],[-80,Sy+44]],pp=curva(q,true,.5);P(pp,PJ.a,NE,G1);recorta(pp,()=>{x.save();x.transform(1,0,-dx*.55/300,.52,dx*.5,Sy+54+.52*0);x.translate(0,-330*.0);x.rotate(Math.PI);x.translate(0,300);pinta(TEX['e'+(o.m<0?-1:1)]);x.restore()});P(pp,null,NE,G1);
