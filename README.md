@@ -146,7 +146,7 @@ python3 audio/efectos.py musica musica.wav --duracion 8 --estilo bachata --bpm 1
 ## Estructura
 
 - `motor/`: personajes, fondos, escenas y render
-- `animacion2d/`: esqueleto 2D, easing, manos, visemas y render por cuadros
+- `animacion2d/`: esqueleto 2D, easing, manos, visemas y render por cuadros; `luces.js` da volumen, oclusión, piel translúcida, luz de borde, tinta, reflejo, niebla, resplandor y tono
 - `svg/`: personas SVG con poses e IK
 - `tresd/`: escena 3D, figuras, texturas, geometría y materiales
 - `seguimiento/`: datos de movimiento, títere, pegatinas y revisión

@@ -10,7 +10,7 @@ async function pagina() {
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 400, height: 400 } });
   p.on('pageerror', e => { console.error('ERROR', e.stack); process.exitCode = 1; }); p.on('console', m => console.log('·', m.text()));
   await p.setContent(`<canvas id=c width=${W} height=${H}></canvas>`);
-  for (const f of ['nucleo', 'personaje']) await p.addScriptTag({ path: `${__dirname}/${f}.js` });
+  for (const f of ['nucleo', 'personaje', 'luces']) await p.addScriptTag({ path: `${__dirname}/${f}.js` });
   if (cfg.datos) await p.evaluate(d => { window.DATOS = d; }, JSON.parse(fs.readFileSync(path.join(dir, cfg.datos))));
   for (const f of cfg.guiones) await p.addScriptTag({ path: path.join(dir, f) });
   await p.evaluate(e => { window.g = document.getElementById('c').getContext('2d', { willReadFrequently: true, alpha: false }); g.scale(e, e); }, esc);
