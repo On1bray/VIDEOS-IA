@@ -106,6 +106,13 @@ node seguimiento/revisa.js --dir . --desde 1 --hasta 300 --ancho 1080 --alto 192
 
 En la página se cargan `seguimiento/lib.js`, `seguimiento/pegatina.js`, `seguimiento/titere.js` y `seguimiento/toma.js`, y se llama `Seguimiento.inicia(...)` con datos, fondos, tomas, colores y efectos. Después, `Seguimiento.cuadro(n)` dibuja el fotograma y `Seguimiento.revisa(n)` devuelve su estado.
 
+`animacion2d/` anima personajes 2D articulados en canvas: easing con curvas Bézier, poses por claves, IK de dos huesos, manos con dedos, cara con visemas, inercia de pelo y ciclo de caminata. Cada video va en su carpeta con `escenas.json` (`{"guiones": ["modelos.js", "escenas.js"], "fps": 30, "duracion": 10}`); los guiones definen `window.VIDEO.cuadro(g, t)` y usan `N2` (núcleo) y `PJ` (personajes):
+
+```bash
+node animacion2d/render.js mi-video --fotos 0.5,2,4 --escala .4
+node animacion2d/render.js mi-video --audio audio.wav --salida video.mp4
+```
+
 `intro/` genera una intro procedural con texto, colores, efectos, duración y semilla por parámetros:
 
 ```bash
@@ -139,6 +146,7 @@ python3 audio/efectos.py musica musica.wav --duracion 8 --estilo bachata --bpm 1
 ## Estructura
 
 - `motor/`: personajes, fondos, escenas y render
+- `animacion2d/`: esqueleto 2D, easing, manos, visemas y render por cuadros
 - `svg/`: personas SVG con poses e IK
 - `tresd/`: escena 3D, figuras, texturas, geometría y materiales
 - `seguimiento/`: datos de movimiento, títere, pegatinas y revisión
